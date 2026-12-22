@@ -1,0 +1,365 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens (DESIGN_SYSTEM.md §2, §4) ───────────────────────── */
+@theme {
+  --color-night: #081525;
+  --color-night-deep: #040b15;
+  --color-night-soft: #0f2238;
+  --color-moon: #a9bed3;
+  --color-pine: #123d32;
+  --color-pine-deep: #0a2620;
+  --color-pine-mid: #164a3c;
+  --color-pine-light: #22604e;
+  --color-berry: #b72e3c;
+  --color-berry-deep: #7e1c28;
+  --color-berry-light: #d9505d;
+  --color-gold: #e8c887;
+  --color-gold-deep: #b8935a;
+  --color-gold-glow: #ffd98a;
+  --color-bulb: #ffd9a0;
+  --color-cream: #fff5e6;
+  --color-cream-dim: rgb(255 245 230 / 0.72);
+  --color-cream-faint: rgb(255 245 230 / 0.45);
+  --color-paper: #f6ead4;
+  --color-kraft: #d9c2a0;
+  --color-ink: #3a2a22;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-script: var(--font-dancing), "Dancing Script", cursive;
+  --font-body: var(--font-bevietnam), "Be Vietnam Pro", system-ui, sans-serif;
+
+  --text-hero: clamp(2.75rem, 12vw, 6.5rem);
+  --text-hero--line-height: 0.95;
+  --text-year: clamp(3.5rem, 18vw, 8rem);
+  --text-year--line-height: 0.9;
+  --text-title: clamp(2.125rem, 8.5vw, 4rem);
+  --text-title--line-height: 1.05;
+  --text-lead: clamp(1.3rem, 5vw, 1.875rem);
+  --text-lead--line-height: 1.35;
+  --text-body: clamp(1rem, 4vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-letter: clamp(1.25rem, 5vw, 1.5rem);
+  --text-letter--line-height: 1.6;
+  --text-tag: clamp(1.15rem, 4.6vw, 1.35rem);
+  --text-tag--line-height: 1.4;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-dolly: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft-in: cubic-bezier(0.4, 0, 0.6, 1);
+  --ease-breath: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+/* Biến animate được (handwritten reveal, ANIMATION_SPEC §7.3) */
+@property --p {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -8%;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    background: var(--color-night-deep);
+    color: var(--color-cream);
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    overflow-x: clip; /* lưới an toàn cuối cùng; nguyên nhân gốc phải được sửa */
+    font-family: var(--font-body);
+    background: var(--color-night-deep);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 4px;
+    border-radius: 999px;
+  }
+
+  ::selection {
+    background: rgb(232 200 135 / 0.35);
+    color: var(--color-cream);
+  }
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@layer utilities {
+  .h-stage {
+    height: 100vh;
+    height: 100svh;
+  }
+
+  /* Canvas phủ cả vùng thanh địa chỉ co giãn của iOS để không lộ mép */
+  .h-canvas {
+    height: 100vh;
+    height: 100lvh;
+  }
+
+  .no-callout {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .caption {
+    font-family: var(--font-body);
+    font-size: var(--text-caption);
+    line-height: 1.4;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 24px rgb(232 200 135 / 0.35);
+  }
+
+  .safe-px {
+    padding-left: max(clamp(22px, 7vw, 56px), env(safe-area-inset-left));
+    padding-right: max(clamp(22px, 7vw, 56px), env(safe-area-inset-right));
+  }
+
+  .safe-pb {
+    padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 16px));
+  }
+
+  .safe-pt {
+    padding-top: max(20px, calc(env(safe-area-inset-top) + 12px));
+  }
+
+  .lining {
+    font-variant-numeric: lining-nums;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* ───────────────────────── Handwritten reveal ───────────────────────── */
+.hw-line {
+  display: block;
+  /* Nới hộp để mask không cắt vầng sáng text-shadow thành hình chữ nhật (padding và margin âm triệt tiêu nhau) */
+  padding: 0.5em 0.75em;
+  margin: -0.5em -0.75em;
+  --p: -8%;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--p) - 6%), transparent var(--p));
+  mask-image: linear-gradient(90deg, #000 calc(var(--p) - 6%), transparent var(--p));
+}
+
+.hw-line[data-run="true"] {
+  animation: hw-sweep var(--hw-dur, 1s) linear var(--hw-delay, 0s) forwards;
+}
+
+.hw-line[data-done="true"] {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@keyframes hw-sweep {
+  from {
+    --p: -8%;
+  }
+  to {
+    --p: 108%;
+  }
+}
+
+/* Fallback khi trình duyệt không có CSS.registerProperty: quét bằng clip-path */
+.hw-fallback .hw-line {
+  -webkit-mask-image: none;
+  mask-image: none;
+  clip-path: inset(0 100% 0 0);
+}
+
+.hw-fallback .hw-line[data-run="true"] {
+  animation: hw-clip var(--hw-dur, 1s) linear var(--hw-delay, 0s) forwards;
+}
+
+.hw-fallback .hw-line[data-done="true"] {
+  clip-path: none;
+}
+
+@keyframes hw-clip {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ───────────────────────── Tap hint ripple ───────────────────────── */
+@keyframes ripple-out {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.ripple-ring {
+  animation: ripple-out 2.4s var(--ease-cinema) infinite;
+}
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .ripple-ring {
+    animation-duration: 0s;
+    animation-iteration-count: 1;
+    opacity: 0.5;
+    transform: none;
+  }
+
+  .hw-line[data-run="true"] {
+    animation-duration: 0.01s;
+  }
+}
+
+/* ───────────────────────── Vòng lặp idle (chỉ transform / opacity) ───────────────────────── */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+.twinkle { animation: twinkle 4s var(--ease-breath) infinite; }
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.55; }
+}
+.btn-breathe { animation: breathe 3.2s var(--ease-breath) infinite; }
+
+@keyframes sparkle-blink {
+  0%, 82%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+  88% { transform: scale(1.35) rotate(45deg); opacity: 1; }
+  94% { transform: scale(0.9) rotate(90deg); opacity: 0.8; }
+}
+.sparkle-blink { animation: sparkle-blink 4s var(--ease-breath) infinite; transform-origin: center; }
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar { animation: eq 1s var(--ease-breath) infinite; }
+
+/* Hộp quà: "thở" rất nhẹ (không bồng bềnh vì hộp đặt trên tuyết) */
+@keyframes gift-breath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.012); }
+}
+.gift-breath { animation: gift-breath 4s var(--ease-breath) infinite; transform-origin: 50% 90%; }
+
+/* Khe nắp rò sáng theo nhịp 4s */
+@keyframes seam-breath {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.72; }
+}
+.seam-breath { animation: seam-breath 4s var(--ease-breath) infinite; }
+
+/* Vệt sáng satin chạy dọc ruy băng mỗi 5s */
+@keyframes satin-sweep {
+  0% { transform: translate(-260px, 130px); }
+  38%, 100% { transform: translate(300px, -150px); }
+}
+.satin-sweep { animation: satin-sweep 5s var(--ease-soft-in) infinite; }
+
+@keyframes ray-sway {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+.ray-sway { animation: ray-sway 9s var(--ease-breath) infinite; }
+
+@keyframes star-spin {
+  to { transform: rotate(360deg); }
+}
+.star-spin { animation: star-spin 30s linear infinite; }
+
+@keyframes ember-blink {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  22% { opacity: 0.15; }
+  34% { opacity: 1; }
+  44% { opacity: 0.3; }
+  60%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twinkle, .btn-breathe, .sparkle-blink, .eq-bar, .gift-breath, .seam-breath, .satin-sweep, .ray-sway, .star-spin {
+    animation: none;
+  }
+}
+
+/* Đèn cây đã thắp "thở" theo sóng chậm (2 nhóm lệch pha) — S04, S07 */
+@keyframes bulb-wave {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.62; }
+}
+.bulb-wave { animation: bulb-wave 4.6s var(--ease-breath) infinite; }
+.bulb-wave-late { animation: bulb-wave 4.6s var(--ease-breath) -2.3s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb-wave, .bulb-wave-late { animation: none; }
+}
+
+/* Con dấu sáp: quầng sáng "thở" chậm 4s vì Đốm Sáng đang ở bên trong (S05) */
+@keyframes seal-glow {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+.seal-glow { animation: seal-glow 4s var(--ease-breath) infinite; }
+
+/* Vùng cuộn của lá thư: thanh cuộn mảnh, màu giấy */
+.letter-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(120 90 55 / 0.35) transparent;
+  -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22px, #000 calc(100% - 64px), transparent calc(100% - 30px));
+  mask-image: linear-gradient(180deg, transparent 0, #000 22px, #000 calc(100% - 64px), transparent calc(100% - 30px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-glow { animation: none; opacity: 0.8; }
+}
