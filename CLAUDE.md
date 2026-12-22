@@ -25,7 +25,7 @@ Bộ tài liệu:
 ## 2. Trạng thái hiện tại
 
 - Giai đoạn 1 (tài liệu): XONG. Thiết kế **v2 đã được chủ dự án duyệt** (21/12/2026).
-- P0–P4 đã duyệt. P5–P7 xong (chủ dự án cho làm tiếp P8). P8 (creative review + đánh bóng, xem `docs/CREATIVE_REVIEW.md`, `docs/VISUAL_POLISH_REPORT.md`) đã xong, **đang chờ chủ dự án nghiệm thu P8**. Chưa làm P9–P10 trước khi được phép. Bản P7 khôi phục được bằng `git checkout p7-checkpoint`. Chi tiết: `docs/PROGRESS.md`. Hạn chót: trước 24/12/2026.
+- P0–P8 xong, chủ dự án đã hài lòng. P10: đã kiểm tra production cuối cùng và viết `README.md` (hướng dẫn tự push GitHub và tự deploy Vercel). **Chủ dự án tự push và tự deploy.** P9 (QA iPhone thật) chưa làm. Bản P7 khôi phục được bằng `git checkout p7-checkpoint`.
 - **Không bao giờ tự deploy công khai** (Vercel hay nơi nào khác). Chỉ chạy local, trừ khi được yêu cầu rõ ràng.
 
 ### Quyết định đã chốt

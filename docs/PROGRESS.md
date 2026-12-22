@@ -1,6 +1,6 @@
 # PROGRESS — Nhật ký tiến độ
 
-Cập nhật lần cuối: 22/12/2026. Trạng thái: **P8 (đánh bóng thị giác và chuyển động) đã làm xong và đã kiểm tra trên trình giả lập**. Đang **dừng tại điểm nghiệm thu P8**. P9–P10 chưa được phép. Chưa thử trên iPhone thật. Báo cáo: `docs/CREATIVE_REVIEW.md` (đánh giá P7: 70/100) và `docs/VISUAL_POLISH_REPORT.md` (sau P8: 79/100).
+Cập nhật lần cuối: 22/12/2026. Trạng thái: chủ dự án đã hài lòng với P8 và chuyển sang **P10 (bàn giao)**. Đã chạy kiểm tra production cuối cùng và viết `README.md` hướng dẫn tự đưa lên GitHub và tự deploy Vercel. **Chủ dự án tự tạo repo và tự deploy**; Claude không push, không deploy. P9 (QA trên iPhone thật) chưa làm.
 
 ## 1. Các giai đoạn đã hoàn thành
 
@@ -217,6 +217,15 @@ Không có. **Dừng tại điểm nghiệm thu P8**, chờ chủ dự án duy�
 ## 6. Kết quả kiểm thử thực tế
 
 > **Phân biệt rõ:** mọi kết quả dưới đây chạy bằng **Chrome headless trên Windows, giả lập kích thước màn hình và cảm ứng** (Playwright). **Chưa thử trên iPhone thật, chưa thử Safari, chưa thử trong Messenger/Zalo.** Các mục "trên thiết bị thật" ở mục 7 vẫn đang chờ.
+
+### 6.P10 Kiểm tra production cuối cùng (22/12/2026)
+| Hạng mục | Kết quả |
+|---|---|
+| `typecheck` / `lint` / `build` | ✅ sạch; `/`, `/robots.txt`, `/icon.svg` đều static |
+| Trọn 7 cảnh + mở lại, ở 320×568, 375×667, 390×844, 393×852, 430×932, 1440×900, 390 reduced-motion (`next start`) | ✅ console 0 lỗi; tràn ngang 0 ở cả 8 mốc kiểm tra mỗi cấu hình |
+| Nhịp | Thư ~12,2–12,5s (reduced 7,1s); nút S06 ~3,0s; nút "Mở lại" ~7,1s |
+| Riêng tư | ✅ header `X-Robots-Tag` + `Referrer-Policy: no-referrer`; `robots.txt` `Disallow: /`; meta `noindex, nofollow` |
+| Repo | ✅ không có file bí mật hay `.env`; `.gitignore` loại `node_modules`, `.next`, `.vercel` |
 
 ### 6.P8 Sau đánh bóng (22/12/2026)
 | Hạng mục | Kết quả |
