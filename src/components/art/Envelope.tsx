@@ -240,10 +240,13 @@ export function paperBackground(part: "full" | "top" | "mid" | "bottom" = "full"
   const pos = part === "top" ? "0% 0%" : part === "mid" ? "0% 50%" : part === "bottom" ? "0% 100%" : "0% 0%";
   const size = part === "full" ? "100% 100%" : "100% 300%";
   return {
+    // P8: giấy dưới ánh nến — ấm và dịu hơn (bớt chói khi đọc trong phòng tối), sáng nhất ở góc trên-trái
+    // nơi có "ngọn nến", tối dần về mép. Mực #3A2A22 trên nền tối nhất vẫn đạt tương phản ≥ 7:1.
     backgroundImage: [
-      "radial-gradient(120% 60% at 12% 0%, rgba(255,251,240,0.85), rgba(255,251,240,0) 60%)",
-      "linear-gradient(90deg, rgba(150,115,70,0.14), rgba(150,115,70,0) 6%, rgba(150,115,70,0) 94%, rgba(150,115,70,0.16))",
-      "linear-gradient(165deg, #FBF3E4 0%, #F6EAD4 45%, #EBDABD 100%)",
+      "radial-gradient(95% 55% at 18% 6%, rgba(255,236,200,0.5), rgba(255,236,200,0) 72%)",
+      "radial-gradient(150% 115% at 42% 32%, rgba(112,72,34,0) 52%, rgba(112,72,34,0.24) 100%)",
+      "linear-gradient(90deg, rgba(140,100,58,0.16), rgba(140,100,58,0) 7%, rgba(140,100,58,0) 93%, rgba(140,100,58,0.18))",
+      "linear-gradient(168deg, #EBD9B9 0%, #DFC9A4 46%, #CFB58D 100%)",
     ].join(","),
     backgroundSize: size,
     backgroundPosition: pos,

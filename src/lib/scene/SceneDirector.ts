@@ -137,7 +137,7 @@ export const SCENE_SPECS: Record<SceneId, SceneSpec> = {
       skyWarm: 0.8,
       horizon: 0.45,
       stars: 0.2,
-      moon: 0.2,
+      moon: 0, // P8: trăng lọt vào giữa khung lúc lia lên S06
       vignette: 0.95,
     },
     camera: { y: -0.6, zoom: 1, focus: 0.3 },

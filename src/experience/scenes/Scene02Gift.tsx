@@ -73,6 +73,8 @@ export function Scene02Gift({ onComplete }: SceneProps) {
 
   // Nghiêng nhẹ theo con trỏ trên desktop
   const tiltX = useMotionValue(0);
+  /** Mặt tuyết mờ đi ngay khi máy quay bắt đầu lia lên, để không có hai đường chân trời cùng lúc (P8). */
+  const groundOpacity = useMotionValue(1);
   const tiltY = useMotionValue(0);
   const rotX = useSpring(tiltX, { stiffness: 80, damping: 18 });
   const rotY = useSpring(tiltY, { stiffness: 80, damping: 18 });
@@ -144,7 +146,10 @@ export function Scene02Gift({ onComplete }: SceneProps) {
   const leave = () => {
     ember.setVisual({ scale: 1 }, { duration: 0.6 });
     void ember.flyTo({ x: window.innerWidth * 0.5, y: -90 }, { duration: 1.1, bend: 0.25 });
-    tl.schedule(onComplete, 250);
+    tl.schedule(() => {
+      tl.track(animate(groundOpacity, 0, { duration: 0.8, ease: ease.softIn }));
+      onComplete();
+    }, 250);
   };
 
   const open = () => {
@@ -298,7 +303,9 @@ export function Scene02Gift({ onComplete }: SceneProps) {
           }}
         />
         {/* Mặt tuyết */}
-        <SnowGround className="top-[72%]" />
+        <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ opacity: groundOpacity }}>
+          <SnowGround className="top-[72%]" />
+        </motion.div>
         {/* Vũng sáng trên tuyết: sáng hơn khi hộp mở */}
         <div
           aria-hidden

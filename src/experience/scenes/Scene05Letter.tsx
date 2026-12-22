@@ -67,6 +67,11 @@ const LETTER_BOX: CSSProperties = {
   top: "var(--ltop)",
 };
 const STAMP_SCALE = 0.62;
+/**
+ * Nhịp viết thư (P8): toàn bộ chữ hiện trong khoảng 7s thay vì ~10.5s.
+ * Thân thư vẫn chậm hơn tốc độ đọc nên người đọc luôn đi sau ngòi bút; chữ ký giữ nhịp chậm.
+ */
+const WRITE = { bodyCps: 75, scriptCps: 40, minLine: 0.32, gap: 280, lastGap: 400, ctaAfterSign: 1000 } as const;
 const STAMP_ROT = -8;
 const TILT = -3;
 
@@ -90,6 +95,8 @@ export function Scene05Letter({ onComplete }: SceneProps) {
   const [instant, setInstant] = useState(false);
   const [signed, setSigned] = useState(false);
   const [cta, setCta] = useState(false);
+  /** Vị trí cuộn của thư lúc gấp lại, để chữ trên các tấm gấp khớp đúng chỗ đang đọc. */
+  const [foldScroll, setFoldScroll] = useState(0);
 
   // ── MotionValue của từng bộ phận
   const tilt = useMotionValue(TILT);
@@ -99,6 +106,7 @@ export function Scene05Letter({ onComplete }: SceneProps) {
   const letterY = useMotionValue(0);
   const letterRot = useMotionValue(TILT);
   const letterOpacity = useMotionValue(1);
+  const letterScale = useMotionValue(1);
   const topFold = useMotionValue(-180);
   const bottomFold = useMotionValue(180);
   const contentOpacity = useMotionValue(1);
@@ -319,14 +327,14 @@ export function Scene05Letter({ onComplete }: SceneProps) {
 
   const onParagraphDone = (k: number) => {
     if (instant || k !== writing) return;
-    tl.schedule(() => setWriting(k + 1), k === n - 1 ? 650 : 450);
+    tl.schedule(() => setWriting(k + 1), k === n - 1 ? WRITE.lastGap : WRITE.gap);
   };
 
   const onSignatureDone = () => {
     if (instant) return;
     setSigned(true);
     audio.chime("letterDone");
-    tl.schedule(() => setCta(true), 1800);
+    tl.schedule(() => setCta(true), WRITE.ctaAfterSign);
   };
 
   // ── Đọc xong: thư gấp lại, Đốm Sáng thoát khỏi con dấu và bay thẳng lên trời
@@ -345,7 +353,8 @@ export function Scene05Letter({ onComplete }: SceneProps) {
     const a = stampAnchorRef.current?.getBoundingClientRect();
     if (a) fx.rise({ x: a.left, y: a.top, count: 12, spread: 10, speed: 50, life: 1.4 });
     setStampGone(true);
-    // thư gấp lại hai nếp
+    // thư gấp lại hai nếp, chữ vẫn nằm trên giấy (không còn khối giấy trơn)
+    setFoldScroll(scrollRef.current?.scrollTop ?? 0);
     setUnfolded(false);
     audio.chime("paper");
     tl.track(animate(bottomFold, 180, { duration: 0.42, ease: ease.softIn }));
@@ -354,10 +363,13 @@ export function Scene05Letter({ onComplete }: SceneProps) {
     tl.schedule(() => {
       void ember.flyTo({ x: window.innerWidth / 2, y: -90 }, { duration: 1.5, bend: 0.1 });
     }, 450);
+    // thư đã gấp hạ xuống khỏi khung (máy quay ngước lên), giữ nguyên độ đậm rồi mới tắt nhanh,
+    // để không có khoảnh khắc "tấm giấy xám" mờ dần trên nền tối
     tl.schedule(() => {
-      tl.track(animate(letterY, 60, { duration: 0.7, ease: ease.softIn }));
-      tl.track(animate(letterOpacity, 0, { duration: 0.45, ease: "easeIn" }));
-    }, 620);
+      tl.track(animate(letterY, 150, { duration: 0.6, ease: ease.softIn }));
+      tl.track(animate(letterScale, 0.86, { duration: 0.6, ease: ease.softIn }));
+      tl.track(animate(letterOpacity, [1, 1, 0], { duration: 0.5, times: [0, 0.45, 1], ease: "easeIn" }));
+    }, 600);
     tl.schedule(onComplete, 1150);
   };
 
@@ -373,7 +385,9 @@ export function Scene05Letter({ onComplete }: SceneProps) {
         className="pointer-events-none absolute left-1/2 h-[80svh] w-[150vw] -translate-x-1/2"
         style={{
           top: "calc(var(--cy) - 40svh)",
-          background: "radial-gradient(40% 42% at 46% 48%, rgba(255,196,128,0.16), rgba(255,196,128,0.05) 55%, rgba(255,196,128,0) 100%)",
+          // P8: ánh nến rõ hơn để cảnh thư thật sự là cảnh ấm nhất (color script lạnh 20 / ấm 80)
+          background:
+            "radial-gradient(42% 44% at 40% 44%, rgba(255,178,104,0.24), rgba(255,170,98,0.08) 55%, rgba(255,170,98,0) 100%), radial-gradient(90% 40% at 50% 100%, rgba(120,58,24,0.28), rgba(120,58,24,0) 100%)",
         }}
       />
 
@@ -397,7 +411,7 @@ export function Scene05Letter({ onComplete }: SceneProps) {
       </motion.div>
 
       {/* Lá thư */}
-      <motion.div className="absolute" style={{ ...LETTER_BOX, y: letterY, rotate: letterRot, opacity: letterOpacity }}>
+      <motion.div className="absolute" style={{ ...LETTER_BOX, y: letterY, rotate: letterRot, scale: letterScale, opacity: letterOpacity }}>
         {unfolded ? (
           <LetterPage
             scrollRef={scrollRef}
@@ -413,7 +427,8 @@ export function Scene05Letter({ onComplete }: SceneProps) {
                     text={p}
                     start={writing >= k}
                     instant={instant || reduced}
-                    charsPerSecond={first || last ? 26 : 55}
+                    charsPerSecond={first || last ? WRITE.scriptCps : WRITE.bodyCps}
+                    minLineDur={first || last ? 0.45 : WRITE.minLine}
                     onDone={() => onParagraphDone(k)}
                     className={
                       first
@@ -452,7 +467,12 @@ export function Scene05Letter({ onComplete }: SceneProps) {
             ) : null}
           </LetterPage>
         ) : (
-          <FoldedPanels top={topFold} bottom={bottomFold} />
+          <FoldedPanels
+            top={topFold}
+            bottom={bottomFold}
+            scrollTop={foldScroll}
+            content={phase === "closing" ? <StaticLetterBody paragraphs={paragraphs} signature={c.signature} /> : null}
+          />
         )}
         {stamped && !stampGone ? <StampSeal /> : null}
         <span ref={stampAnchorRef} aria-hidden className="pointer-events-none absolute bottom-[38px] right-[38px] block h-0 w-0">
@@ -549,29 +569,95 @@ function SealGlow({ glow, reduced }: { glow: MotionValue<number>; reduced: boole
   );
 }
 
-/** Ba tấm giấy của thư gấp ba (chỉ là giấy trơn — chữ hiện sau khi mở). */
-function FoldedPanels({ top, bottom }: { top: MotionValue<number>; bottom: MotionValue<number> }) {
+/** Độ đậm của vết mực in xuyên sang mặt sau tờ giấy. */
+const SHOW_THROUGH = 0.13;
+
+/** Ba tấm giấy của thư gấp ba. Lúc mở: giấy trơn (chữ hiện sau). Lúc gấp lại: mỗi tấm giữ phần chữ của nó. */
+function FoldedPanels({
+  top,
+  bottom,
+  content,
+  scrollTop = 0,
+}: {
+  top: MotionValue<number>;
+  bottom: MotionValue<number>;
+  content?: ReactNode;
+  scrollTop?: number;
+}) {
   const topShade = useTransform(top, [-180, -90, 0], [0.16, 0.34, 0]);
   const bottomShade = useTransform(bottom, [0, 90, 180], [0, 0.3, 0.1]);
+  // mặt chữ chỉ thấy rõ khi tấm giấy chưa lật quá 90°; lật qua thì chỉ còn vết mực in xuyên qua giấy
+  const topText = useTransform(top, (v): number => (v > -90 ? 1 : SHOW_THROUGH));
+  const bottomText = useTransform(bottom, (v): number => (v < 90 ? 1 : SHOW_THROUGH));
   const panelShadow = "0 10px 26px rgba(2,6,14,0.35), 0 2px 6px rgba(2,6,14,0.25)";
+  const text = (k: number, opacity?: MotionValue<number>) =>
+    content ? (
+      <motion.div className="absolute inset-0 overflow-hidden" style={opacity ? { opacity } : undefined}>
+        <div
+          className="absolute inset-x-0 px-[clamp(22px,7.5%,42px)] pt-[clamp(26px,7%,44px)] text-letter"
+          style={{ top: `calc(${-k * 100}% - ${scrollTop}px)` }}
+        >
+          {content}
+        </div>
+      </motion.div>
+    ) : null;
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
       <div className="absolute inset-x-0 top-1/3 h-1/3" style={{ ...paperBackground("mid"), boxShadow: panelShadow }}>
         <PaperFibres />
+        {text(1)}
       </div>
       <motion.div
         className="absolute inset-x-0 top-2/3 h-1/3"
         style={{ ...paperBackground("bottom"), rotateX: bottom, transformPerspective: 1700, transformOrigin: "50% 0%", boxShadow: panelShadow }}
       >
+        {text(2, bottomText)}
         <motion.div className="absolute inset-0" style={{ opacity: bottomShade, background: "linear-gradient(180deg, rgba(90,62,30,0.9), rgba(90,62,30,0.2))" }} />
       </motion.div>
       <motion.div
         className="absolute inset-x-0 top-0 h-1/3"
         style={{ ...paperBackground("top"), rotateX: top, transformPerspective: 1700, transformOrigin: "50% 100%", boxShadow: panelShadow }}
       >
+        {text(0, topText)}
         <motion.div className="absolute inset-0" style={{ opacity: topShade, background: "linear-gradient(0deg, rgba(90,62,30,0.9), rgba(90,62,30,0.2))" }} />
       </motion.div>
     </div>
+  );
+}
+
+/** Bản chữ tĩnh của thư (cùng kiểu chữ và cách xuống dòng với trang thư) dùng khi gấp thư lại. */
+function StaticLetterBody({ paragraphs, signature }: { paragraphs: readonly string[]; signature: string }) {
+  const n = paragraphs.length;
+  return (
+    <>
+      {paragraphs.map((p, k) => {
+        const first = k === 0;
+        const last = k === n - 1 && n > 1;
+        return (
+          <div key={k} className={first ? "mb-3" : last ? "mt-5" : "mt-3"}>
+            <p
+              className={
+                first
+                  ? "font-script text-[1.32em] font-semibold leading-snug text-ink"
+                  : last
+                    ? "font-script text-[1.2em] font-semibold leading-snug text-berry text-balance"
+                    : "font-display font-medium text-ink text-pretty"
+              }
+            >
+              {p}
+            </p>
+          </div>
+        );
+      })}
+      {signature ? (
+        <div className="mt-4 flex flex-col items-end pr-1">
+          <p className="font-script text-[1.7em] font-semibold leading-none text-ink">{signature}</p>
+          <svg viewBox="0 0 132 34" className="-mt-1 h-[22px] w-[86px]" style={{ overflow: "visible" }}>
+            <path d={SIGNATURE_TAIL} fill="none" stroke="#3A2A22" strokeWidth="1.6" strokeLinecap="round" opacity={0.85} />
+          </svg>
+        </div>
+      ) : null}
+    </>
   );
 }
 

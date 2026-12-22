@@ -89,7 +89,9 @@ export function Scene03Tree({ onComplete }: SceneProps) {
   const tier = useMotionTier();
   const reduced = tier === "reduced";
   const tl = useTimeline();
-  const { dispatch } = useExperience();
+  const { dispatch, state: xp } = useExperience();
+  /** Vào từ S02 bằng cú lia lên: mặt tuyết chỉ hiện ở nửa sau cú lia (không chồng với mặt tuyết S02). */
+  const [groundLate] = useState(() => xp.prev === "gift" && !xp.restored && tier !== "reduced");
 
   const stageRef = useRef<HTMLDivElement>(null);
   const starRef = useRef<HTMLSpanElement>(null);
@@ -418,7 +420,15 @@ export function Scene03Tree({ onComplete }: SceneProps) {
 
       {/* Sân khấu cây thông */}
       <div ref={stageRef} className="absolute left-1/2 -translate-x-1/2" style={stageStyle}>
-        <SnowGround className="top-[82%]" />
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          initial={{ opacity: groundLate ? 0 : 1 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: groundLate ? 0.55 : 0, duration: groundLate ? 0.75 : 0, ease: ease.cinema }}
+        >
+          <SnowGround className="top-[82%]" />
+        </motion.div>
 
         {/* Ánh trăng lạnh từ trên-trái (dịu đi khi cây sáng) */}
         <motion.div

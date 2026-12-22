@@ -18,6 +18,7 @@ export function HandwrittenReveal({
   text,
   delay = 0,
   charsPerSecond = 55,
+  minLineDur = 0.5,
   start = true,
   instant = false,
   as = "p",
@@ -28,6 +29,8 @@ export function HandwrittenReveal({
   text: string;
   delay?: number;
   charsPerSecond?: number;
+  /** Thời lượng tối thiểu của một dòng (giây). */
+  minLineDur?: number;
   start?: boolean;
   instant?: boolean;
   as?: ElementType;
@@ -87,7 +90,7 @@ export function HandwrittenReveal({
     if (!lines) return [];
     let t = delay;
     return lines.map((line) => {
-      const d = Math.max(0.5, line.length / charsPerSecond);
+      const d = Math.max(minLineDur, line.length / charsPerSecond);
       const timing = { delay: t, dur: d };
       t += d;
       return timing;

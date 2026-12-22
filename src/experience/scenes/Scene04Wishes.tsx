@@ -38,6 +38,19 @@ const BOXES = [WishBoxPlayful, WishBoxDreamy, WishBoxGentle] as const;
 const TAG_DELAY = [0.3, 0.55, 0.85] as const;
 /** Hiệu ứng lần mở đầu kết thúc + thời gian đọc lời chúc cuối (ms), rồi mới gom ba thẻ */
 const FINISH_MS = [4300, 6200, 6600] as const;
+/**
+ * Bộ sưu tập ba thẻ (P8): treo so le như một chùm thẻ, tỷ lệ đủ lớn để chữ ≥ 12px
+ * (thay cho ba thẻ 0.4× xếp ngang, chữ chỉ ~7px). Dùng chính dải trống giữa cành cây và hàng hộp.
+ */
+const SMALL_SCALE = 0.66;
+/** Lệch ngang theo bề rộng thẻ, và thứ tự độ dài dây (0 ngắn nhất). */
+const SMALL_X = [-0.27, 0.27, 0] as const;
+const SMALL_RANK = [0, 1, 2] as const;
+/** Vẽ thẻ thấp nhất trước để dây của nó chui sau hai thẻ kia. */
+const SMALL_ORDER = [2, 0, 1] as const;
+const SMALL_BASE = "(var(--tagtop) - var(--pivot)) * 0.3";
+/** Khoảng cách dọc giữa các thẻ: chia đều phần còn lại tới mép trên hàng hộp (trừ chiều cao một thẻ nhỏ). */
+const SMALL_STEP = `max(0px, (var(--rowb) - var(--bw) * 1.1667 - 18px - var(--pivot) - ${SMALL_BASE} - var(--tagw) * ${(0.47 * SMALL_SCALE).toFixed(3)}) / 2)`;
 
 /** Bố cục (CSS): dải cành cây ở trên, thẻ treo ở giữa, hàng hộp trên tuyết, nút ở đáy. */
 const LAYOUT = {
@@ -217,7 +230,7 @@ export function Scene04Wishes({ onComplete }: SceneProps) {
             />
           ) : null}
           {collection
-            ? ([0, 1, 2] as const).map((i) => (
+            ? SMALL_ORDER.map((i) => (
                 <HangingTag
                   key={`small-${collection}-${i}`}
                   index={i}
@@ -225,7 +238,7 @@ export function Scene04Wishes({ onComplete }: SceneProps) {
                   first={false}
                   small
                   reduced={reduced}
-                  delay={0.35 + i * 0.12}
+                  delay={0.35 + SMALL_RANK[i] * 0.14}
                   boxRef={boxRefs[i]}
                   onTap={(stamp) => {
                     showBig(i, false, stamp);
@@ -349,8 +362,7 @@ function HangingTag({
   const cardRef = useRef<HTMLDivElement>(null);
 
   const d = delay ?? TAG_DELAY[index];
-  const slot = small ? index - 1 : 0;
-  const string = small ? `calc((var(--tagtop) - var(--pivot)) * 0.5 + ${[4, 24, 12][index]}px)` : "calc(var(--tagtop) - var(--pivot))";
+  const string = small ? `calc(${SMALL_BASE} + ${SMALL_RANK[index]} * ${SMALL_STEP})` : "calc(var(--tagtop) - var(--pivot))";
 
   // Hiệu ứng riêng của lần mở đầu
   useEffect(() => {
@@ -415,7 +427,7 @@ function HangingTag({
       className="absolute"
       style={{
         top: "var(--pivot)",
-        left: small ? `calc(50% + ${slot} * var(--tagw) * 0.44)` : "50%",
+        left: small ? `calc(50% + ${SMALL_X[index]} * var(--tagw))` : "50%",
         width: "var(--tagw)",
         marginLeft: "calc(var(--tagw) / -2)",
         transformOrigin: "50% 0",
@@ -448,7 +460,7 @@ function HangingTag({
             onClick={(e) => tap(e.timeStamp)}
             aria-label={text}
             className="no-callout relative block w-full cursor-pointer text-left"
-            style={small ? { transform: "scale(0.4)", transformOrigin: `50% ${TAG_HOLE_Y}px` } : undefined}
+            style={small ? { transform: `scale(${SMALL_SCALE})`, transformOrigin: `50% ${TAG_HOLE_Y}px` } : undefined}
           >
             <GiftTagCard
               index={index}
