@@ -29,10 +29,10 @@ const GLOBE_ASPECT = GLOBE_VB.h / GLOBE_VB.w;
 /** Tâm cây trong khung quả cầu (gốc của cú kéo máy quay). */
 const ORIGIN = { x: 0.5, y: 0.36 };
 /**
- * Khoảng chừa dưới quả cầu cho gợi ý "chạm để lắc" (P8: 22 → 4px). Gợi ý nằm đè lên bóng đổ của đế,
- * nên không phải giữ một dòng trống, quả cầu được thêm chỗ (320×568: 167 → ~200px).
+ * Khoảng chừa dưới quả cầu cho gợi ý "chạm để lắc" (P8: 22 → 15px). Gợi ý chỉ chạm vào bóng đổ của đế,
+ * không cắt qua viền vàng; quả cầu vẫn được thêm chỗ (320×568: 167 → ~197px).
  */
-const HINT_SPACE = 4;
+const HINT_SPACE = 15;
 
 /** Tỷ lệ "cận cảnh" nhỏ nhất (≥ 2.6) để hình cầu phủ kín màn hình, quanh gốc là tâm cây. */
 function coverScale(slot: DOMRect, w: number, availH: number) {
@@ -306,7 +306,7 @@ export function Scene07Finale(_props: SceneProps) {
               </motion.div>
             </motion.div>
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[18px] items-end justify-center">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[15px] items-end justify-center">
           <SoftFade show={hint} instant={reduced} as="p" className="hint text-[0.9375rem] leading-none text-cream-dim">
             {c.globeHint}
           </SoftFade>

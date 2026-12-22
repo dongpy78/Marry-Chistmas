@@ -1,6 +1,6 @@
 # PROGRESS — Nhật ký tiến độ
 
-Cập nhật lần cuối: 22/12/2026. Trạng thái: P5, P6, P7 **đã làm xong và đã kiểm tra trên trình giả lập**. Đang **dừng tại điểm nghiệm thu P7**, chờ chủ dự án duyệt. P8–P10 chưa được phép. Chưa thử trên iPhone thật.
+Cập nhật lần cuối: 22/12/2026. Trạng thái: **P8 (đánh bóng thị giác và chuyển động) đã làm xong và đã kiểm tra trên trình giả lập**. Đang **dừng tại điểm nghiệm thu P8**. P9–P10 chưa được phép. Chưa thử trên iPhone thật. Báo cáo: `docs/CREATIVE_REVIEW.md` (đánh giá P7: 70/100) và `docs/VISUAL_POLISH_REPORT.md` (sau P8: 79/100).
 
 ## 1. Các giai đoạn đã hoàn thành
 
@@ -14,7 +14,8 @@ Cập nhật lần cuối: 22/12/2026. Trạng thái: P5, P6, P7 **đã làm xon
 | P4 S03 Cây thông | Xem mục 1.1 | ✅ đã duyệt (21/12) |
 | P5 S04 Ba món quà nhỏ | Xem mục 1.2 | ✅ đã kiểm tra, chờ nghiệm thu chung ở P7 |
 | P6 S05 Lá thư | Xem mục 1.3 | ✅ đã kiểm tra, chờ nghiệm thu chung ở P7 |
-| P7 S06 Điều ước + S07 Quả cầu tuyết | Xem mục 1.4 | ✅ đã kiểm tra, **chờ nghiệm thu P7** |
+| P7 S06 Điều ước + S07 Quả cầu tuyết | Xem mục 1.4 | ✅ chủ dự án đã cho làm tiếp P8 |
+| P8 Creative review + đánh bóng | Xem mục 1.5 và `docs/VISUAL_POLISH_REPORT.md` | ✅ đã kiểm tra, **chờ nghiệm thu P8** |
 
 Cả 7 cảnh đã có nội dung thật. `ScenePlaceholder` đã bị xóa.
 
@@ -111,13 +112,39 @@ Cả 7 cảnh đã có nội dung thật. `ScenePlaceholder` đã bị xóa.
   - nếu người nhận gạt tắt lúc này thì tắt hẳn ngay.
 - **Reduced motion:** không kéo máy quay, không lắc, không sao băng; mọi thứ hiện bằng mờ dần trong khoảng 3s.
 
+### 1.5 P8 — Creative review và đánh bóng (chi tiết)
+- **Review:** `docs/CREATIVE_REVIEW.md`, chấm bản P7 được 70/100. Ảnh minh chứng ở `docs/screenshots/p8-review/`.
+- **Khôi phục P7:** `git checkout p7-checkpoint`.
+- **Đã làm** (danh sách đầy đủ, file và lý do ở `docs/VISUAL_POLISH_REPORT.md` §2):
+  - **Critical:** C1, C2, C3.
+  - **High:** H1–H8.
+  - **Medium:** M1, M3, M4, M6, M8.
+  - **Low:** L1–L5.
+- **Chưa làm:**
+  - M2, M7: cây đã duyệt ở P4, cần chủ dự án đồng ý.
+  - M5, M9: để sang P9.
+- **Nhịp mới:**
+
+  | Hạng mục | P7 | P8 |
+  |---|---|---|
+  | Thư (từ lúc chạm phong bì tới nút) | ~16,3s | ~12,3s |
+  | Nút S06 | 4s | 3s |
+  | Nút S03 (hiện sau lời nhắn) | ~4,7s | ~5,9s |
+  | Đốm Sáng ở miệng hộp S02 | | thêm 0.35s |
+
+- Không đổi câu chữ hay kịch bản nào.
+- Ảnh sau nâng cấp: `docs/screenshots/p8/`.
+
 ## 2. Đang làm
-Không có. **Dừng tại điểm nghiệm thu P7**, chờ chủ dự án duyệt.
+Không có. **Dừng tại điểm nghiệm thu P8**, chờ chủ dự án duyệt.
 
 ## 3. Còn lại
-- **Chờ nghiệm thu P7** (gồm cả P5 và P6).
-- Đã ghi lại cho P9: hiệu năng khi CPU chậm (xem mục 6.0 và 6.1).
-- **Chưa được phép:** P8 đánh bóng · P9 QA đầy đủ theo `QA_CHECKLIST.md` (có iPhone thật) · P10 README bàn giao + hướng dẫn tự deploy (**không tự deploy**).
+- **Chờ nghiệm thu P8.**
+- Đã ghi lại cho P9:
+  - hiệu năng khi CPU chậm (xem mục 6.0 và 6.1);
+  - khung dài khi mount cảnh 01→02 và 04→05 (M5, M9 trong `CREATIVE_REVIEW.md`).
+- Cần chủ dự án quyết định: có sửa cây thông không (M2, M7; cây đã duyệt ở P4).
+- **Chưa được phép:** P9 QA đầy đủ theo `QA_CHECKLIST.md` (có iPhone thật) · P10 README bàn giao + hướng dẫn tự deploy (**không tự deploy**).
 
 ## 4. Quyết định kỹ thuật mới (trong phạm vi đã thống nhất)
 - **Phiên bản:** Next.js 16.5.3, React 19.3, `motion` 15 (import `motion/react`), Tailwind 4.3 nạp qua loader `@tailwindcss/turbopack` (mặc định của create-next-app bản này).
@@ -191,6 +218,16 @@ Không có. **Dừng tại điểm nghiệm thu P7**, chờ chủ dự án duy�
 
 > **Phân biệt rõ:** mọi kết quả dưới đây chạy bằng **Chrome headless trên Windows, giả lập kích thước màn hình và cảm ứng** (Playwright). **Chưa thử trên iPhone thật, chưa thử Safari, chưa thử trong Messenger/Zalo.** Các mục "trên thiết bị thật" ở mục 7 vẫn đang chờ.
 
+### 6.P8 Sau đánh bóng (22/12/2026)
+| Hạng mục | Kết quả |
+|---|---|
+| `typecheck` / `lint` / `build` | ✅ sạch |
+| Trọn 7 cảnh ở 320×568, 375×667, 390×844, 393×852, 430×932, 1440×900, 390 reduced-motion | ✅ console 0 lỗi; tràn ngang 0 ở mọi cảnh |
+| Mở lại món quà | ✅ về S01, `sessionStorage` chỉ có khóa cảnh |
+| Âm thanh | ✅ 1 `AudioContext`; HUD tắt/bật → suspended/running; công tắc sau khi mở lại đúng trạng thái. Chưa nghe bằng tai |
+| FPS (CPU 4×, P7 và P8 đo xen kẽ 4 cặp) | ✅ không suy giảm đáng kể. Chi tiết: `VISUAL_POLISH_REPORT.md` §4.3 |
+| Canvas tuyết trong quả cầu | 2162² → 618² ở 390 |
+
 ### 6.0 P5–P7 và trọn hành trình (22/12/2026)
 | Hạng mục | Kết quả |
 |---|---|
@@ -249,7 +286,25 @@ Công cụ: Playwright điều khiển **Google Chrome trên Windows (headless)*
 
 ## 7. Cần chủ dự án xác nhận / tự kiểm tra
 
-### P7 — nghiệm thu chung P5, P6, P7 (hiện tại)
+### P8 — nghiệm thu đánh bóng (hiện tại)
+1. **Xem trên iPhone thật:**
+   - tờ thư trong phòng tối (độ sáng giấy hiện 49,7%, vẫn trên mục tiêu ~35%);
+   - tấm thư gấp có mực thấm ngược;
+   - cú kéo máy quay S07.
+2. **Duyệt nhịp mới:**
+   - thư khoảng 12s;
+   - nút S06 ở 3s;
+   - nút S03 hiện sau lời nhắn (~5,9s);
+   - Đốm Sáng ở miệng hộp S02 thêm 0.35s.
+3. **Duyệt hình mới:**
+   - lòng hộp và nắp S02;
+   - bộ sưu tập thẻ S04;
+   - hộp #2 S04;
+   - chữ kết S07;
+   - gợi ý in thường nghiêng thay cho caption in hoa.
+4. **Quyết định:** có sửa cây thông không (M2, M7).
+
+### P7 — nghiệm thu chung P5, P6, P7 (đã cho làm tiếp P8)
 1. **Đi trọn hành trình trên iPhone thật** (Safari, và nếu có thể thì trong Messenger/Zalo), có bật nhạc.
 2. **S04:** ba hộp có vừa ý không (dáng, màu, cách mở riêng của từng hộp); thẻ quà có dễ đọc không.
 3. **S05:** thời gian đọc thư (~11–14s nếu để tự chạy; chạm vào thư thì hiện hết ngay); cỡ chữ thân thư; con dấu và nếp gấp.

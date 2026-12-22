@@ -19,11 +19,13 @@ Bộ tài liệu:
 | `docs/ASSET_LIST.md` | Font, âm thanh, hình ảnh, trạng thái từng thứ |
 | `docs/QA_CHECKLIST.md` | Tiêu chí nghiệm thu |
 | `docs/PROGRESS.md` | Nhật ký tiến độ, quyết định kỹ thuật, lỗi đã sửa, kết quả kiểm thử |
+| `docs/CREATIVE_REVIEW.md` | Đánh giá sáng tạo bản P7 (điểm, bằng chứng, đề xuất C/H/M/L) |
+| `docs/VISUAL_POLISH_REPORT.md` | P8: đã sửa gì, ảnh trước/sau, số đo, điểm mới |
 
 ## 2. Trạng thái hiện tại
 
 - Giai đoạn 1 (tài liệu): XONG. Thiết kế **v2 đã được chủ dự án duyệt** (21/12/2026).
-- P0–P4 đã duyệt. P5 (S04), P6 (S05), P7 (S06, S07) đã xong và đã kiểm tra trên trình giả lập, **đang chờ chủ dự án nghiệm thu P7**. Chưa làm P8–P10 trước khi được phép. Chi tiết: `docs/PROGRESS.md`. Hạn chót: trước 24/12/2026.
+- P0–P4 đã duyệt. P5–P7 xong (chủ dự án cho làm tiếp P8). P8 (creative review + đánh bóng, xem `docs/CREATIVE_REVIEW.md`, `docs/VISUAL_POLISH_REPORT.md`) đã xong, **đang chờ chủ dự án nghiệm thu P8**. Chưa làm P9–P10 trước khi được phép. Bản P7 khôi phục được bằng `git checkout p7-checkpoint`. Chi tiết: `docs/PROGRESS.md`. Hạn chót: trước 24/12/2026.
 - **Không bao giờ tự deploy công khai** (Vercel hay nơi nào khác). Chỉ chạy local, trừ khi được yêu cầu rõ ràng.
 
 ### Quyết định đã chốt
