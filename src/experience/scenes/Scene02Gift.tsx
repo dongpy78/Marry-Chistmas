@@ -189,7 +189,7 @@ export function Scene02Gift({ onComplete }: SceneProps) {
           ["[data-part=knot]", { scale: 0.2, opacity: 0 }, { duration: 0.35, at: 0.42 }],
           ["[data-part=tail-l]", { y: 26, rotate: 14, opacity: 0 }, { duration: 0.5, at: 0.34 }],
           ["[data-part=tail-r]", { y: 26, rotate: -14, opacity: 0 }, { duration: 0.5, at: 0.38 }],
-          ["[data-part=ribbon-lid]", { opacity: 0 }, { duration: 0.45, at: 0.5 }],
+          // Ruy băng trên nắp ở lại với nắp (đã cởi nơ); chỉ dải trên thân tuột xuống
           ["[data-part=ribbon-body]", { opacity: 0, y: 16 }, { duration: 0.6, at: 0.62, ease: E.softIn }],
           // 3. Rò sáng + máy quay đẩy nhẹ
           ["[data-part=column]", { opacity: 0.4 }, { duration: 0.45, at: 0.9 }],
@@ -205,7 +205,8 @@ export function Scene02Gift({ onComplete }: SceneProps) {
           ["[data-part=lid]", { x: 118, y: 162, rotate: -2 }, { duration: 0.6, at: 1.75, ease: E.fall }],
           ["[data-part=lid-ground]", { opacity: 1 }, { duration: 0.35, at: 2.2 }],
           ["[data-part=lid]", { y: [162, 155, 162], rotate: [-2, -3.5, -2] }, { duration: 0.32, at: 2.35, ease: "easeOut" }],
-          ["[data-cam]", { scale: 1 }, { duration: 1.2, at: 2.2, ease: E.cinema }],
+          // kéo về chậm hơn một chút; chuỗi kết thúc ở 3.65s để cue rời cảnh (3.6s) chạy đúng giờ
+          ["[data-cam]", { scale: 1 }, { duration: 1.45, at: 2.2, ease: E.cinema }],
         ];
 
     const list: Cue[] = reduced
@@ -230,14 +231,15 @@ export function Scene02Gift({ onComplete }: SceneProps) {
           },
           { at: REVEAL_AT, essential: true, run: revealEmber },
           {
-            at: 2.7,
+            at: 2.85,
             run: () => {
               animate(emberVisual.glow, [1, 1.6, 1], { duration: 0.6, ease: "easeInOut" });
               const p = anchorPoint("gift-reveal");
               if (p) fx.rise({ x: p.x, y: p.y + 10, count: 10, spread: 14, speed: 30, life: 1.4 });
             },
           },
-          { at: 3.25, essential: true, run: leave },
+          // Giữ Đốm Sáng ở miệng hộp thêm ~0.35s cho khoảnh khắc "món quà" (P8)
+          { at: 3.6, essential: true, run: leave },
         ];
 
     cues.load(list);
@@ -297,7 +299,7 @@ export function Scene02Gift({ onComplete }: SceneProps) {
           style={{
             // Nón sáng mép mềm: conic-gradient từ đỉnh phía trên màn hình, mờ dần ở phần trên
             background:
-              "conic-gradient(from 180deg at 50% 0%, rgba(255,232,196,0.14) 0deg, rgba(255,232,196,0.095) 5deg, rgba(255,232,196,0) 12deg, rgba(255,232,196,0) 348deg, rgba(255,232,196,0.095) 355deg, rgba(255,232,196,0.14) 360deg)",
+              "conic-gradient(from 180deg at 50% 0%, rgba(255,214,160,0.13) 0deg, rgba(255,214,160,0.085) 5deg, rgba(255,214,160,0) 11deg, rgba(255,214,160,0) 349deg, rgba(255,214,160,0.085) 355deg, rgba(255,214,160,0.13) 360deg)",
             WebkitMaskImage: "linear-gradient(180deg, transparent 0%, #000 60%)",
             maskImage: "linear-gradient(180deg, transparent 0%, #000 60%)",
           }}
@@ -337,7 +339,7 @@ export function Scene02Gift({ onComplete }: SceneProps) {
 
       {/* Gợi ý chạm */}
       <div className="absolute inset-x-0 bottom-0 flex justify-center safe-pb">
-        <SoftFade show={hint && !opened} as="p" className="caption py-3 text-cream-dim">
+        <SoftFade show={hint && !opened} as="p" className="hint py-3 text-cream-dim">
           {c.hint}
         </SoftFade>
       </div>

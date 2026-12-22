@@ -106,6 +106,8 @@ export function Scene03Tree({ onComplete }: SceneProps) {
   const [message, setMessage] = useState(false);
   const [instantText, setInstantText] = useState(false);
   const [cta, setCta] = useState(false);
+  /** Khi rời cảnh: nút và chữ tắt nhanh để không thành "bóng ma" giữa khung lúc chuyển (P8). */
+  const [leaving, setLeaving] = useState(false);
   const [settled, setSettled] = useState(false);
   const [ornLit, setOrnLit] = useState<boolean[]>(() => TREE.ornaments.map(() => false));
 
@@ -345,8 +347,8 @@ export function Scene03Tree({ onComplete }: SceneProps) {
       draw.current.live = true;
       setPhase("lit");
     }, 2600);
+    // Nút "đi tiếp" chỉ hiện khi lời nhắn đã viết xong (onDone của HandwrittenReveal), P8
     tl.schedule(() => setMessage(true), 2800);
-    tl.schedule(() => setCta(true), 4600);
   };
 
   /** Chạm lần nữa khi đang thắp: hoàn tất ngay, hiện lời nhắn. */
@@ -359,8 +361,9 @@ export function Scene03Tree({ onComplete }: SceneProps) {
     setPhase("lit");
     setInstantText(true);
     setMessage(true);
-    tl.schedule(() => setCta(true), 600);
   };
+
+  const messageDone = () => tl.schedule(() => setCta(true), 400);
 
   // ── Chạm vào cây trước khi thắp: cây rung khẽ, tuyết rơi, gợi ý mạnh hơn
   const shake = () => {
@@ -378,7 +381,10 @@ export function Scene03Tree({ onComplete }: SceneProps) {
     setHint(true);
   };
 
-  const pressNext = () => onComplete();
+  const pressNext = () => {
+    setLeaving(true);
+    onComplete();
+  };
 
   const stageStyle: CSSProperties & Record<"--tw", string> = {
     "--tw": TREE_W,
@@ -390,9 +396,12 @@ export function Scene03Tree({ onComplete }: SceneProps) {
   return (
     <div className="relative h-full w-full overflow-hidden">
       {/* Chữ: câu hỏi, rồi lời nhắn viết tay ở cùng vị trí */}
-      <div
+      <motion.div
         className="relative z-20 mx-auto w-full max-w-[560px] safe-px text-center"
         style={{ paddingTop: "max(11svh, calc(env(safe-area-inset-top) + 60px))" }}
+        initial={false}
+        animate={{ opacity: leaving ? 0 : 1 }}
+        transition={{ duration: 0.35, ease: ease.softIn }}
       >
         <div className="relative">
           <motion.p
@@ -410,13 +419,14 @@ export function Scene03Tree({ onComplete }: SceneProps) {
                 start
                 instant={instantText}
                 delay={0.2}
-                charsPerSecond={28}
+                charsPerSecond={34}
+                onDone={messageDone}
                 className="mx-auto max-w-[24ch] font-display text-lead italic text-gold glow-text"
               />
             </div>
           ) : null}
         </div>
-      </div>
+      </motion.div>
 
       {/* Sân khấu cây thông */}
       <div ref={stageRef} className="absolute left-1/2 -translate-x-1/2" style={stageStyle}>
@@ -525,18 +535,18 @@ export function Scene03Tree({ onComplete }: SceneProps) {
 
       {/* Gợi ý chạm / nút đi tiếp */}
       <div className="absolute inset-x-0 bottom-0 z-20 flex justify-center safe-pb">
-        <SoftFade show={hint && phase === "dark"} as="p" className="caption py-3 text-cream-dim">
+        <SoftFade show={hint && phase === "dark"} as="p" className="hint py-3 text-cream-dim">
           {c.hint}
         </SoftFade>
       </div>
       <motion.div
         className="absolute inset-x-0 bottom-0 z-30 flex justify-center safe-pb"
         initial={false}
-        animate={cta ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-        transition={{ duration: 0.8, ease: ease.cinema }}
-        style={{ pointerEvents: cta ? "auto" : "none" }}
+        animate={cta && !leaving ? { opacity: 1, y: 0 } : { opacity: 0, y: leaving ? 0 : 12 }}
+        transition={{ duration: leaving ? 0.25 : 0.8, ease: ease.cinema }}
+        style={{ pointerEvents: cta && !leaving ? "auto" : "none" }}
       >
-        <PrimaryButton onPress={pressNext} disabled={!cta}>
+        <PrimaryButton onPress={pressNext} disabled={!cta || leaving}>
           {c.next}
         </PrimaryButton>
       </motion.div>

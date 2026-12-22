@@ -21,19 +21,19 @@ export function SoundOptIn({
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="no-callout group inline-flex min-h-[44px] items-center gap-3 rounded-full px-2 text-[13px] text-cream-dim transition-colors duration-300 hover:text-cream"
+      className="no-callout group inline-flex min-h-[44px] items-center gap-3 rounded-full px-2 text-[13.5px] text-cream-dim transition-colors duration-300 hover:text-cream"
     >
       <SoundWaves on={checked} className={checked ? "text-gold" : "text-cream-faint"} />
       <span>{label}</span>
       <span
         aria-hidden
         className={`relative h-[18px] w-[30px] rounded-full border transition-colors duration-300 ${
-          checked ? "border-gold/70 bg-gold/20" : "border-cream/25 bg-transparent"
+          checked ? "border-gold/70 bg-gold/20" : "border-cream/40 bg-cream/[0.04]"
         }`}
       >
         <span
-          className={`absolute top-[2px] h-[12px] w-[12px] rounded-full transition-all duration-300 ${
-            checked ? "left-[14px] bg-gold shadow-[0_0_8px_rgba(232,200,135,0.7)]" : "left-[2px] bg-cream/55"
+          className={`absolute left-[2px] top-[2px] h-[12px] w-[12px] rounded-full transition-[transform,background-color] duration-300 ${
+            checked ? "translate-x-[12px] bg-gold shadow-[0_0_8px_rgba(232,200,135,0.7)]" : "translate-x-0 bg-cream/70"
           }`}
           style={{ transitionTimingFunction: "var(--ease-cinema)" }}
         />

@@ -236,11 +236,12 @@ export function WishBoxDreamy({ open, reduced, glow }: BoxProps) {
     const d = reduced ? 0 : 0.5;
     const anims = open
       ? [
-          animate(front, -0.34, { ...petal, delay: d }),
+          animate(front, -0.26, { ...petal, delay: d }),
           animate(left, 1, { ...petal, delay: d + 0.08 }),
           animate(stand, 34, { duration: reduced ? 0.2 : 0.3, delay: d + 0.02, ease: "easeIn" }),
           animate(right, 1, { ...petal, delay: d + 0.12 }),
-          animate(back, 0.3, { ...petal, delay: d + 0.04 }),
+          // mặt sau chỉ ngả một nửa: các cánh có độ cao, đọc ra "cánh hoa" thay vì chữ thập phẳng (P8)
+          animate(back, 0.56, { ...petal, delay: d + 0.04 }),
         ]
       : [
           animate(front, 1, { duration: 0.3 }),
@@ -279,6 +280,8 @@ export function WishBoxDreamy({ open, reduced, glow }: BoxProps) {
           <path d="M24,122 L110,122 L110,80 L24,80 Z" fill={`url(#${g}-inner)`} />
           <path d="M24,122 L110,122 L110,80 L24,80 Z" fill={`url(#${g}-flake)`} />
           <path d="M24,122 L110,122 L110,80 L24,80 Z" fill={`url(#${g}-warmB)`} />
+          {/* mép giấy bắt sáng */}
+          <path d="M24,80.4 H110" stroke="#D6F0E2" strokeOpacity="0.55" strokeWidth="0.8" />
         </Layer>
       </motion.div>
       {/* hai mặt bên: nằm xòe ra hai phía như cánh hoa (mở ra từ bản lề) */}
@@ -287,6 +290,8 @@ export function WishBoxDreamy({ open, reduced, glow }: BoxProps) {
           <path d="M14,128 L24,122 L-6,122 L-18,128 Z" fill={`url(#${g}-inner)`} />
           <path d="M14,128 L24,122 L-6,122 L-18,128 Z" fill={`url(#${g}-flake)`} />
           <path d="M14,128 L24,122 L-6,122 L-18,128 Z" fill={`url(#${g}-warmL)`} />
+          <path d="M-18,128 L-6,122" stroke="#D6F0E2" strokeOpacity="0.45" strokeWidth="0.7" />
+          <path d="M14,128 L24,122" stroke="#05140F" strokeOpacity="0.45" strokeWidth="0.8" />
         </Layer>
       </motion.div>
       <motion.div className="pointer-events-none absolute inset-0" style={{ scaleX: right, transformOrigin: `${ox(105)} ${oy(125)}` }}>
@@ -294,6 +299,8 @@ export function WishBoxDreamy({ open, reduced, glow }: BoxProps) {
           <path d="M100,128 L110,122 L140,122 L132,128 Z" fill={`url(#${g}-inner)`} />
           <path d="M100,128 L110,122 L140,122 L132,128 Z" fill={`url(#${g}-flake)`} />
           <path d="M100,128 L110,122 L140,122 L132,128 Z" fill={`url(#${g}-warmR)`} />
+          <path d="M132,128 L140,122" stroke="#D6F0E2" strokeOpacity="0.4" strokeWidth="0.7" />
+          <path d="M100,128 L110,122" stroke="#05140F" strokeOpacity="0.45" strokeWidth="0.8" />
         </Layer>
       </motion.div>
       <InnerGlow cx={62} cy={122} rx={40} ry={4} glow={glow} />
@@ -321,6 +328,8 @@ export function WishBoxDreamy({ open, reduced, glow }: BoxProps) {
             <path d="M14,86 h86 v42 h-86 Z" fill={`url(#${g}-inner)`} />
             <path d="M14,86 h86 v42 h-86 Z" fill={`url(#${g}-flake)`} />
             <path d="M14,86 h86 v42 h-86 Z" fill={`url(#${g}-warmF)`} />
+            <path d="M14,86.4 H100" stroke="#D6F0E2" strokeOpacity="0.5" strokeWidth="0.8" />
+            <path d="M14,127.6 H100" stroke="#05140F" strokeOpacity="0.5" strokeWidth="0.9" />
           </Layer>
         </motion.div>
       </motion.div>

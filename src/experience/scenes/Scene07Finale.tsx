@@ -28,7 +28,11 @@ import type { SceneProps } from "./types";
 const GLOBE_ASPECT = GLOBE_VB.h / GLOBE_VB.w;
 /** Tâm cây trong khung quả cầu (gốc của cú kéo máy quay). */
 const ORIGIN = { x: 0.5, y: 0.36 };
-const HINT_SPACE = 22;
+/**
+ * Khoảng chừa dưới quả cầu cho gợi ý "chạm để lắc" (P8: 22 → 4px). Gợi ý nằm đè lên bóng đổ của đế,
+ * nên không phải giữ một dòng trống, quả cầu được thêm chỗ (320×568: 167 → ~200px).
+ */
+const HINT_SPACE = 4;
 
 /** Tỷ lệ "cận cảnh" nhỏ nhất (≥ 2.6) để hình cầu phủ kín màn hình, quanh gốc là tâm cây. */
 function coverScale(slot: DOMRect, w: number, availH: number) {
@@ -235,8 +239,9 @@ export function Scene07Finale(_props: SceneProps) {
         style={{ paddingTop: "max(calc(env(safe-area-inset-top) + 34px), 6svh)" }}
       >
         <h1
-          className="font-display font-medium italic leading-[1.05] text-gold"
-          style={{ fontSize: "clamp(1.85rem, 8.5vw, 4rem)" }}
+          className="glow-text font-display font-medium italic leading-[1.05] text-gold"
+          // cỡ chữ không vượt bề ngang còn lại khi chừa chỗ hai bên cho nút nhạc (~64px mỗi bên)
+          style={{ fontSize: "clamp(1.75rem, min(9.6vw, calc((100vw - 132px) / 6.6)), 4.25rem)" }}
           aria-label={`${c.title} ${year}`}
         >
           <Shimmer sweep={titleSweep} light="#FFF2D2">
@@ -251,7 +256,7 @@ export function Scene07Finale(_props: SceneProps) {
         <p
           aria-hidden
           className="mt-[0.12em] font-display font-medium leading-none tracking-[0.08em]"
-          style={{ fontSize: "clamp(2rem, 10vw, 4.5rem)", color: "transparent", WebkitTextStroke: "1px rgba(232,200,135,0.85)" }}
+          style={{ fontSize: "clamp(2.4rem, 12.5vw, 5.25rem)", color: "transparent", WebkitTextStroke: "1px rgba(232,200,135,0.9)" }}
         >
           <Shimmer sweep={yearSweep} light="#F4DDA8" fill>
             {year.split("").map((d, i) => (
@@ -301,8 +306,8 @@ export function Scene07Finale(_props: SceneProps) {
               </motion.div>
             </motion.div>
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center" style={{ height: HINT_SPACE }}>
-          <SoftFade show={hint} instant={reduced} as="p" className="caption text-cream-faint">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[18px] items-end justify-center">
+          <SoftFade show={hint} instant={reduced} as="p" className="hint text-[0.9375rem] leading-none text-cream-dim">
             {c.globeHint}
           </SoftFade>
         </div>
@@ -319,16 +324,16 @@ export function Scene07Finale(_props: SceneProps) {
             start={dedication}
             instant={reduced}
             charsPerSecond={22}
-            className="mt-3 font-script text-lead text-cream"
+            className="mt-2 font-script text-lead text-cream"
           />
         )}
         {c.message && (
-          <SoftFade show={message} instant={reduced} as="p" className="mt-2 text-body text-cream-dim text-pretty">
+          <SoftFade show={message} instant={reduced} as="p" className="mx-auto mt-1.5 max-w-[34ch] text-body text-cream-dim text-pretty max-[360px]:text-[15px]">
             {c.message}
           </SoftFade>
         )}
         {c.credit && (
-          <SoftFade show={credit} instant={reduced} as="p" className="caption mt-3 uppercase tracking-[0.14em] text-cream-faint text-balance">
+          <SoftFade show={credit} instant={reduced} as="p" className="caption mt-2.5 uppercase tracking-[0.14em] text-cream-faint text-balance">
             {c.credit}
           </SoftFade>
         )}

@@ -393,7 +393,7 @@ export function Scene05Letter({ onComplete }: SceneProps) {
 
       {/* Caption */}
       <div className="absolute inset-x-0 safe-px text-center" style={{ top: "calc(var(--cy) - var(--eh) / 2 - 72px)" }}>
-        <SoftFade show={phase === "sealed"} delay={0.9} className="caption mx-auto max-w-[30ch] text-gold/80 text-balance">
+        <SoftFade show={phase === "sealed"} delay={0.9} className="hint mx-auto max-w-[26ch] text-[1.125rem] text-gold/85 text-balance">
           {c.hint}
         </SoftFade>
       </div>

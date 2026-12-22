@@ -17,7 +17,8 @@ export type GiftBoxRefs = {
   reveal?: Ref<SVGCircleElement>;
 };
 
-const RAYS = [-26, -13, 0, 13, 26];
+/** Tia sáng hẹp, ấm (P8: hẹp từ ±26° xuống ±18° để bầu trời không ngả xám). */
+const RAYS = [-18, -9, 0, 9, 18];
 
 export const GiftBox = forwardRef<SVGSVGElement, { anchors: GiftBoxRefs; idle: boolean; className?: string }>(
   function GiftBox({ anchors, idle, className }, ref) {
@@ -81,6 +82,16 @@ export const GiftBox = forwardRef<SVGSVGElement, { anchors: GiftBoxRefs; idle: b
             <stop offset="0" stopColor="#1A0408" stopOpacity="0.5" />
             <stop offset="1" stopColor="#1A0408" stopOpacity="0" />
           </linearGradient>
+          {/* Thành trong của hộp: sáng dần về phía nguồn sáng khuất sau thành trước */}
+          <linearGradient id="gb-wall-back" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#4A0F1A" />
+            <stop offset="0.55" stopColor="#9C3A2C" />
+            <stop offset="1" stopColor="#F0AE66" />
+          </linearGradient>
+          <linearGradient id="gb-wall-left" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#2A070E" />
+            <stop offset="1" stopColor="#8A3A24" />
+          </linearGradient>
           {/* Ánh sáng trong lòng hộp */}
           <radialGradient id="gb-inner" cx="50%" cy="60%" r="60%">
             <stop offset="0" stopColor="#FFF3D6" />
@@ -104,8 +115,9 @@ export const GiftBox = forwardRef<SVGSVGElement, { anchors: GiftBoxRefs; idle: b
             <rect x="20" y="-300" width="360" height="500" fill="url(#gb-column-edge)" />
           </mask>
           <linearGradient id="gb-ray" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" stopColor="#FFE7B5" stopOpacity="0.6" />
-            <stop offset="1" stopColor="#FFE7B5" stopOpacity="0" />
+            <stop offset="0" stopColor="#FFD08A" stopOpacity="0.5" />
+            <stop offset="0.55" stopColor="#F6B868" stopOpacity="0.12" />
+            <stop offset="1" stopColor="#F6B868" stopOpacity="0" />
           </linearGradient>
           <radialGradient id="gb-lid-ground" cx="50%" cy="50%" r="50%">
             <stop offset="0" stopColor="#020610" stopOpacity="0.6" />
@@ -131,6 +143,9 @@ export const GiftBox = forwardRef<SVGSVGElement, { anchors: GiftBoxRefs; idle: b
               <path d="M29 23 V31 M25.5 25 L32.5 29 M25.5 29 L32.5 25" />
             </g>
           </pattern>
+          <clipPath id="gb-mouth">
+            <path d="M70,190 L270,190 L330,160 L130,160 Z" />
+          </clipPath>
           <clipPath id="gb-ribbon-clip">
             <rect x="160" y="160" width="20" height="200" />
             <path d="M160,160 L180,160 L242,129 L222,129 Z" />
@@ -142,7 +157,11 @@ export const GiftBox = forwardRef<SVGSVGElement, { anchors: GiftBoxRefs; idle: b
         <ellipse cx="205" cy="366" rx="170" ry="22" fill="url(#gb-bounce)" data-part="bounce" />
         <ellipse cx="200" cy="362" rx="150" ry="14" fill="url(#gb-contact)" />
         {/* Bóng của nắp khi đã đặt xuống tuyết (hiện lúc nắp chạm đất) */}
-        <ellipse data-part="lid-ground" cx="322" cy="368" rx="158" ry="13" fill="url(#gb-lid-ground)" opacity="0" />
+        <g data-part="lid-ground" opacity="0">
+          <ellipse cx="322" cy="368" rx="158" ry="13" fill="url(#gb-lid-ground)" />
+          {/* bóng tiếp xúc sát mép nắp để nắp "nằm" trên tuyết */}
+          <ellipse cx="300" cy="363.5" rx="128" ry="5" fill="url(#gb-contact)" />
+        </g>
 
         {/* Ánh sáng từ lòng hộp (ẩn cho tới khi mở) */}
         <g data-part="column" opacity="0" style={{ transformBox: "fill-box", transformOrigin: "50% 100%" }}>
@@ -173,8 +192,15 @@ export const GiftBox = forwardRef<SVGSVGElement, { anchors: GiftBoxRefs; idle: b
 
           {/* Lòng hộp (hiện khi nắp mở) */}
           <g data-part="inside" opacity="0">
-            <path d="M70,190 L270,190 L330,160 L130,160 Z" fill="#3B0B14" />
-            <path d="M74,189 L268,189 L324,161 L132,161 Z" fill="url(#gb-inner)" />
+            {/* thành sau (đối diện người xem) và thành trái (trong bóng) */}
+            <path d="M130,160 L330,160 L270,190 L130,190 Z" fill="url(#gb-wall-back)" />
+            <path d="M70,190 L130,160 L130,190 Z" fill="url(#gb-wall-left)" />
+            <path d="M130,160.5 V190" stroke="#1E050A" strokeOpacity="0.5" strokeWidth="1" />
+            {/* nguồn sáng khuất ngay sau mép thành trước */}
+            <ellipse cx="200" cy="190" rx="104" ry="15" fill="url(#gb-inner)" opacity="0.95" clipPath="url(#gb-mouth)" />
+            {/* mép giấy dày của miệng hộp bắt sáng */}
+            <path d="M70,190 H270 L330,160" fill="none" stroke="#F4A2A8" strokeOpacity="0.55" strokeWidth="1.6" strokeLinejoin="round" />
+            <path d="M70,190 L130,160 H330" fill="none" stroke="#2A070E" strokeOpacity="0.55" strokeWidth="1.2" strokeLinejoin="round" />
           </g>
           <circle ref={anchors.inside} cx="200" cy="178" r="1" fill="none" />
 

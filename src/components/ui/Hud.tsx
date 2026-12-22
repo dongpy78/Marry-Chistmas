@@ -31,10 +31,18 @@ export function Hud() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
-              className="flex h-10 items-center font-display text-[15px] italic text-cream/50 lining"
+              // bóng chữ tĩnh: số chương vẫn đọc được khi nằm trên cành cây sáng (S04), P8
+              className="flex h-10 items-center font-display text-[15px] italic text-cream/60 lining [text-shadow:0_1px_6px_rgba(4,11,21,0.95),0_0_14px_rgba(4,11,21,0.8)]"
               aria-label={`Phân cảnh ${idx + 1} trên ${SCENE_ORDER.length}`}
             >
-              <span className="relative inline-block h-[1.2em] w-[1.2em] overflow-hidden text-gold">
+              <span
+                className="relative inline-block h-[1.2em] w-[1.2em] overflow-hidden text-gold"
+                // mép trên/dưới mờ dần: số cũ và số mới lướt qua nhau mềm, không thành hai số bị cắt (P8)
+                style={{
+                  WebkitMaskImage: "linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%)",
+                  maskImage: "linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%)",
+                }}
+              >
                 <AnimatePresence initial={false}>
                   <motion.span
                     key={idx}

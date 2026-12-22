@@ -209,7 +209,7 @@ export function Scene04Wishes({ onComplete }: SceneProps) {
           {c.title}
         </SoftFade>
         {c.hint ? (
-          <SoftFade show={!anyOpened} delay={1.4} className="caption mt-4 text-cream-dim">
+          <SoftFade show={!anyOpened} delay={1.4} className="hint mt-3 text-cream-dim">
             {c.hint}
           </SoftFade>
         ) : null}

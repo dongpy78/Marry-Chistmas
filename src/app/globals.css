@@ -142,6 +142,16 @@
     font-weight: 400;
   }
 
+  /* P8: gợi ý tiếng Việt viết thường, nghiêng, như một lời thủ thỉ (caption in hoa chỉ giữ cho tiếng Anh) */
+  .hint {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.4;
+    letter-spacing: 0.015em;
+  }
+
   .glow-text {
     text-shadow: 0 0 24px rgb(232 200 135 / 0.35);
   }

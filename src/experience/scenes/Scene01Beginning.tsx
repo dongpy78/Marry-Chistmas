@@ -160,7 +160,8 @@ export function Scene01Beginning({ onComplete }: SceneProps) {
       {/* Chữ: căn trái kiểu poster */}
       <motion.div
         className="relative mx-auto w-full max-w-[680px] safe-px"
-        style={{ paddingTop: "max(14svh, calc(env(safe-area-inset-top) + 72px))" }}
+        // P8: hạ cụm chữ xuống một chút để thu khoảng trống giữa chữ và phong cảnh
+        style={{ paddingTop: "max(min(18svh, 160px), calc(env(safe-area-inset-top) + 72px))" }}
         animate={leaving ? { opacity: 0, y: -24 } : { opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: e }}
       >
@@ -185,14 +186,14 @@ export function Scene01Beginning({ onComplete }: SceneProps) {
         <SoftFade
           show={line1}
           instant={instant}
-          className="mt-8 max-w-[21ch] font-display text-lead italic text-cream-dim text-balance"
+          className="mt-8 max-w-[28ch] font-display text-lead italic text-cream-dim text-pretty"
         >
           {c.lines[0]}
         </SoftFade>
         <SoftFade
           show={line2}
           instant={instant}
-          className="mt-4 max-w-[19ch] font-display text-lead text-cream text-balance"
+          className="mt-4 max-w-[25ch] font-display text-lead text-cream text-balance"
         >
           {c.lines[1]}
         </SoftFade>

@@ -91,7 +91,8 @@ export function Scene06Wish({ onComplete }: SceneProps) {
       setAtmosphere({ snowTimeScale: reduced ? 1 : 0.12 }, { duration: 2 });
       audio.setScene(0, 0.18, 2);
     }, 1500);
-    tl.schedule(() => setCta(true), 4000);
+    // Nút hiện từ 3.0s và mờ vào chậm (1.2s): người nhận vẫn có trọn một nhịp hít vào trước khi nút rõ.
+    tl.schedule(() => setCta(true), 3000);
 
     return () => {
       alive.current = false;
@@ -234,7 +235,7 @@ export function Scene06Wish({ onComplete }: SceneProps) {
       </div>
 
       <div className="absolute inset-x-0 flex justify-center" style={{ bottom: "max(28px, calc(env(safe-area-inset-bottom) + 16px))" }}>
-        <SoftFade show={cta} instant={reduced}>
+        <SoftFade show={cta} instant={reduced} duration={1.2}>
           <PrimaryButton onPress={wished} disabled={!cta}>
             {c.cta}
           </PrimaryButton>
@@ -248,22 +249,26 @@ export function Scene06Wish({ onComplete }: SceneProps) {
 function BreathRing({ reduced }: { reduced: boolean }) {
   const breath = (delay: number) =>
     reduced
-      ? { animate: { opacity: [0.25, 0.6, 0.25] }, transition: { duration: 8, delay, repeat: Infinity, ease: ease.breath } }
+      ? { animate: { opacity: [0.3, 0.75, 0.3] }, transition: { duration: 8, delay, repeat: Infinity, ease: ease.breath } }
       : {
-          animate: { opacity: [0.25, 0.6, 0.25], scale: [1, 1.18, 1] },
+          animate: { opacity: [0.3, 0.75, 0.3], scale: [1, 1.18, 1] },
           transition: { duration: 8, delay, repeat: Infinity, ease: ease.breath },
         };
   return (
     <>
       <motion.span
         className="absolute rounded-full"
-        style={{ inset: "-3%", border: "1px solid rgba(232,200,135,0.7)", boxShadow: "0 0 18px rgba(232,200,135,0.25)" }}
+        style={{
+          inset: "-3%",
+          border: "1.5px solid rgba(240,210,150,0.8)",
+          boxShadow: "0 0 22px rgba(232,200,135,0.32), inset 0 0 18px rgba(232,200,135,0.14)",
+        }}
         initial={{ opacity: 0 }}
         {...breath(0)}
       />
       <motion.span
         className="absolute rounded-full"
-        style={{ inset: "-10%", border: "1px solid rgba(232,200,135,0.35)" }}
+        style={{ inset: "-10%", border: "1px solid rgba(232,200,135,0.45)", boxShadow: "0 0 14px rgba(232,200,135,0.12)" }}
         initial={{ opacity: 0 }}
         {...breath(1.2)}
       />

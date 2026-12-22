@@ -215,18 +215,26 @@ export function GlobeBackdrop({ warm = 1 }: { warm?: number }) {
           <stop offset="1" stopColor="#1B3048" />
         </linearGradient>
         <radialGradient id={`${g}-halo`} cx="50" cy="48" r="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#FFC98A" stopOpacity={0.28 * warm} />
-          <stop offset="1" stopColor="#FFC98A" stopOpacity="0" />
+          <stop offset="0" stopColor="#FFB874" stopOpacity={0.24 * warm} />
+          <stop offset="0.6" stopColor="#FFB874" stopOpacity={0.07 * warm} />
+          <stop offset="1" stopColor="#FFB874" stopOpacity="0" />
         </radialGradient>
+        {/* P8: tuyết dưới ánh trăng (xanh xám dịu), không còn là một mảng trắng chói; sáng nhất là vũng ấm dưới gốc cây */}
         <linearGradient id={`${g}-snow`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#E4ECF5" />
-          <stop offset="0.5" stopColor="#B9C9DA" />
-          <stop offset="1" stopColor="#7F93AA" />
+          <stop offset="0" stopColor="#97A9BF" />
+          <stop offset="0.3" stopColor="#71849D" />
+          <stop offset="1" stopColor="#3E4F67" />
         </linearGradient>
-        <radialGradient id={`${g}-pool`} cx="50" cy="74" r="30" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#FFD9A0" stopOpacity={0.55 * warm} />
-          <stop offset="1" stopColor="#FFD9A0" stopOpacity="0" />
+        <radialGradient id={`${g}-pool`} cx="50" cy="74" r="32" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FFD39A" stopOpacity={0.52 * warm} />
+          <stop offset="0.45" stopColor="#FFC27E" stopOpacity={0.2 * warm} />
+          <stop offset="1" stopColor="#FFC27E" stopOpacity="0" />
         </radialGradient>
+        <linearGradient id={`${g}-rim`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#DDE7F2" stopOpacity="0.15" />
+          <stop offset="0.5" stopColor="#FFF1D6" stopOpacity="0.75" />
+          <stop offset="1" stopColor="#DDE7F2" stopOpacity="0.15" />
+        </linearGradient>
       </defs>
       <rect width="100" height="100" fill={`url(#${g}-sky)`} />
       <rect width="100" height="100" fill={`url(#${g}-halo)`} />
@@ -240,7 +248,10 @@ export function GlobeBackdrop({ warm = 1 }: { warm?: number }) {
       </g>
       <path d="M0,76 Q50,66 100,76 V100 H0 Z" fill={`url(#${g}-snow)`} />
       <path d="M0,76 Q50,66 100,76 V100 H0 Z" fill={`url(#${g}-pool)`} />
-      <path d="M0,76 Q50,66 100,76" fill="none" stroke="#FFFFFF" strokeOpacity="0.5" strokeWidth="0.3" />
+      {/* gờ tuyết mềm phía trước (chiều sâu) và mép sáng ở đỉnh gò */}
+      <path d="M6,86 Q30,81 52,84 T96,83" fill="none" stroke="#DCE6F1" strokeOpacity="0.16" strokeWidth="0.45" />
+      <path d="M0,92 Q34,88 64,91 T100,90" fill="none" stroke="#DCE6F1" strokeOpacity="0.1" strokeWidth="0.45" />
+      <path d="M0,76 Q50,66 100,76" fill="none" stroke={`url(#${g}-rim)`} strokeWidth="0.45" />
     </svg>
   );
 }
@@ -353,7 +364,7 @@ class GlobeSnowSim {
 
   fit(canvas: HTMLCanvasElement, maxDpr: number) {
     this.canvas = canvas;
-    this.size = fitCanvas(canvas, maxDpr);
+    this.size = fitCanvas(canvas, maxDpr, { layout: true });
   }
 
   shake(strength: number) {
