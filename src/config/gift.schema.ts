@@ -15,6 +15,22 @@ export type GiftConfig = {
   sender: { name: string };
   recipient: { name: string; nickname: string };
   year: number;
+  countdown: {
+    enabled: boolean;
+    /** ISO 8601 có múi giờ, ví dụ "2026-12-25T00:00:00+07:00". */
+    unlockAt: string;
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    units: { days: string; hours: string; minutes: string; seconds: string };
+    secret: string;
+    note: string;
+    dateLabel: string;
+    giftLabel: string;
+    teasers: readonly string[];
+    unlockedTitle: string;
+    unlockedLine: string;
+  };
   intro: {
     titleCard: string;
     title: string;
@@ -91,6 +107,19 @@ export function validateGiftConfig(config: GiftConfig): GiftConfig {
   }
   if (config.letter.paragraphs.length === 0) {
     errors.push(`"letter.paragraphs" cần ít nhất một đoạn.`);
+  }
+  const cd = config.countdown;
+  if (cd.enabled) {
+    if (!/(Z|[+-]\d{2}:\d{2})$/.test(cd.unlockAt) || Number.isNaN(Date.parse(cd.unlockAt))) {
+      errors.push(`"countdown.unlockAt" phải là thời điểm ISO 8601 có múi giờ, ví dụ "2026-12-25T00:00:00+07:00" (hiện là "${cd.unlockAt}").`);
+    }
+    for (const key of ["title", "unlockedTitle", "giftLabel"] as const) {
+      if (cd[key].trim() === "") errors.push(`"countdown.${key}" không được để trống.`);
+    }
+    for (const [key, label] of Object.entries(cd.units)) {
+      if (label.trim() === "") errors.push(`"countdown.units.${key}" không được để trống.`);
+    }
+    if (cd.teasers.length === 0) errors.push(`"countdown.teasers" cần ít nhất một lời nhắn.`);
   }
   if (!Number.isInteger(config.year) || config.year < 2000 || config.year > 2100) {
     errors.push(`"year" không hợp lệ: ${config.year}.`);

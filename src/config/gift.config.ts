@@ -12,6 +12,29 @@ export const giftConfig: GiftConfig = {
   recipient: { name: "", nickname: "người đẹp" },
   year: 2026,
 
+  // Scene 00 — đếm ngược tới lúc mở quà. Mọi người đều đếm tới CÙNG một thời điểm tuyệt đối.
+  // Sau thời điểm này website vào thẳng 7 phân cảnh. Đặt enabled: false để bỏ hẳn màn hình đếm ngược.
+  countdown: {
+    enabled: true,
+    unlockAt: "2026-12-25T00:00:00+07:00", // ISO 8601, BẮT BUỘC có múi giờ (+07:00 = giờ Việt Nam)
+    eyebrow: "A Little Christmas for You",
+    title: "Một món quà nhỏ dành cho em...",
+    subtitle: "Nhưng chưa đến lúc mở đâu, người đẹp ơi!",
+    units: { days: "Ngày", hours: "Giờ", minutes: "Phút", seconds: "Giây" },
+    secret: "Món quà đang được giữ bí mật",
+    note: "Hẹn em vào khoảnh khắc Giáng sinh nhé!",
+    dateLabel: "25.12.2026 • 00:00", // nhớ sửa cùng lúc với unlockAt
+    giftLabel: "Hộp quà bí mật", // cho trình đọc màn hình
+    teasers: [
+      "Chưa tới giờ đâu, người đẹp ơi!",
+      "Kiên nhẫn thêm một chút nha.",
+      "Bí mật phải chờ đến Giáng sinh mới được bật mí.",
+      "Một chút chờ đợi để món quà thêm đặc biệt.",
+    ],
+    unlockedTitle: "Merry Christmas, người đẹp!",
+    unlockedLine: "Đã đến lúc mở món quà của em rồi...",
+  },
+
   intro: {
     titleCard: "A Little Christmas for You",
     title: "Merry Christmas",

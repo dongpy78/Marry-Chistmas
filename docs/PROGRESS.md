@@ -1,6 +1,6 @@
 # PROGRESS — Nhật ký tiến độ
 
-Cập nhật lần cuối: 22/12/2026. Trạng thái: chủ dự án đã hài lòng với P8 và chuyển sang **P10 (bàn giao)**. Đã chạy kiểm tra production cuối cùng và viết `README.md` hướng dẫn tự đưa lên GitHub và tự deploy Vercel. **Chủ dự án tự tạo repo và tự deploy**; Claude không push, không deploy. P9 (QA trên iPhone thật) chưa làm.
+Cập nhật lần cuối: 23/12/2026. Trạng thái: P0–P8 và P10 xong. Đã thêm **Scene 00 — The Christmas Countdown** (màn đếm ngược tới 25/12/2026 00:00 giờ Việt Nam, tự mở khóa vào S01). Chủ dự án đã thử bản đếm ngược 30 giây trên máy tính và iPhone, xác nhận hài lòng và cho phép commit + push lên `main` để Vercel tự cập nhật. P9 (QA trên iPhone thật theo checklist) chưa làm.
 
 ## 1. Các giai đoạn đã hoàn thành
 
@@ -16,6 +16,8 @@ Cập nhật lần cuối: 22/12/2026. Trạng thái: chủ dự án đã hài l
 | P6 S05 Lá thư | Xem mục 1.3 | ✅ đã kiểm tra, chờ nghiệm thu chung ở P7 |
 | P7 S06 Điều ước + S07 Quả cầu tuyết | Xem mục 1.4 | ✅ chủ dự án đã cho làm tiếp P8 |
 | P8 Creative review + đánh bóng | Xem mục 1.5 và `docs/VISUAL_POLISH_REPORT.md` | ✅ đã kiểm tra, **chờ nghiệm thu P8** |
+| P10 Bàn giao | Kiểm tra production cuối cùng, `README.md` (tự push GitHub, tự deploy Vercel) | ✅ |
+| P11 Scene 00 Countdown | Màn đếm ngược "Món quà bí mật" trước 7 phân cảnh, giờ máy chủ `/api/time`, khoảnh khắc mở khóa. Chi tiết, kiến trúc và kết quả kiểm thử: `docs/COUNTDOWN.md` | ✅ chủ dự án đã duyệt (23/12) |
 
 Cả 7 cảnh đã có nội dung thật. `ScenePlaceholder` đã bị xóa.
 
@@ -136,10 +138,10 @@ Cả 7 cảnh đã có nội dung thật. `ScenePlaceholder` đã bị xóa.
 - Ảnh sau nâng cấp: `docs/screenshots/p8/`.
 
 ## 2. Đang làm
-Không có. **Dừng tại điểm nghiệm thu P8**, chờ chủ dự án duyệt.
+Không có. Scene 00 đã được duyệt và đưa lên `main` (Vercel tự triển khai).
 
 ## 3. Còn lại
-- **Chờ nghiệm thu P8.**
+- Nên xem lại trên iPhone thật **sau khi Vercel cập nhật**: đồng hồ đúng giờ, chạm hộp, và (nếu có thể) xem trực tiếp lúc 00:00 ngày 25/12.
 - Đã ghi lại cho P9:
   - hiệu năng khi CPU chậm (xem mục 6.0 và 6.1);
   - khung dài khi mount cảnh 01→02 và 04→05 (M5, M9 trong `CREATIVE_REVIEW.md`).
@@ -213,6 +215,11 @@ Không có. **Dừng tại điểm nghiệm thu P8**, chờ chủ dự án duy�
 | S07: Đốm Sáng nằm cạnh chữ "2026" thay vì trong quả cầu (quả cầu chỉ render sau lần đo đầu nên mỏ neo chưa được đăng ký) | Luôn render quả cầu, chỉ ẩn bằng `visibility` cho tới khi đo xong |
 | S07 320×568: "Merry Christmas" chạm nút HUD | Cỡ chữ `clamp(1.85rem, 8.5vw, 4rem)` |
 | Mở lại: công tắc S01 hiện "tắt" dù nhạc vẫn đang phát | Công tắc phản ánh trạng thái thật; gạt tắt thì tắt ngay |
+
+### Scene 00 (P11)
+- **Lời nhắn khi chạm hộp xuất hiện lệch phải rồi trượt về giữa.** Nguyên nhân: khung lời nhắn là hàng Flexbox; khi chạm lần nữa, câu cũ (đang mờ đi) và câu mới cùng nằm trên hàng nên xếp cạnh nhau. Sửa: khung Grid một ô, mọi câu chồng trong cùng ô, rộng 100%, căn giữa; `mode="wait"`; câu dài nhất ở 320 px giữ một dòng.
+- **Tải lại giữa hành trình rồi qua màn đếm ngược thì nhảy thẳng về cảnh cũ.** Sửa: `ExperienceProvider` chờ cổng quyết định; nếu màn đếm ngược đã hiện thì luôn bắt đầu từ S01.
+- **Đốm Sáng không hiện ở Scene 00.** Mỏ neo nằm trong khối chỉ render sau khi đo kích thước (giống lỗi S07 ở P7). Sửa: khung luôn render, ẩn bằng `visibility` tới khi đo xong.
 
 ## 6. Kết quả kiểm thử thực tế
 

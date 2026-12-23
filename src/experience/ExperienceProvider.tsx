@@ -11,6 +11,7 @@ import {
   type Dispatch,
   type ReactNode,
 } from "react";
+import { useUnlockGate } from "@/lib/countdown/clock";
 import { isSceneId } from "@/lib/scene/sceneIds";
 import { initialState, reducer, type ExperienceAction, type ExperienceState } from "./state";
 
@@ -31,9 +32,16 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const lastAdvance = useRef(0);
 
+  const gate = useUnlockGate();
+  const gateDecided = useRef(false);
+
   // Khôi phục cảnh khi lỡ tải lại trang (chỉ sessionStorage, chỉ khóa phân cảnh).
   // Ở môi trường dev có thể mở thẳng một cảnh bằng ?scene=gift để kiểm thử.
+  // Chờ cổng Scene 00 quyết định: nếu màn đếm ngược hiện ra thì hành trình luôn bắt đầu từ S01.
   useEffect(() => {
+    if (gate === "pending" || gateDecided.current) return;
+    gateDecided.current = true;
+    if (gate === "locked") return;
     let target: string | null = null;
     try {
       target = sessionStorage.getItem(STORAGE_KEY);
@@ -47,15 +55,16 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
     if (isSceneId(target) && target !== "beginning") {
       dispatch({ type: "RESTORE", scene: target });
     }
-  }, []);
+  }, [gate]);
 
   useEffect(() => {
+    if (!gateDecided.current) return;
     try {
       sessionStorage.setItem(STORAGE_KEY, state.scene);
     } catch {
       /* bỏ qua */
     }
-  }, [state.scene]);
+  }, [state.scene, gate]);
 
   const next = useCallback(() => {
     const now = performance.now();

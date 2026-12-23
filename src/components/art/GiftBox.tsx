@@ -17,35 +17,56 @@ export type GiftBoxRefs = {
   reveal?: Ref<SVGCircleElement>;
 };
 
+/** Bảng màu giấy gói. "red" là màu gốc của S02; "burgundy" (đỏ rượu vang, trầm hơn) cho hộp quà bí mật ở Scene 00. */
+const PAPER = {
+  red: {
+    front: ["#C93A4A", "#A82A39", "#801E2B"],
+    side: ["#7E1C28", "#56121C"],
+    lidTop: ["#C73848", "#DE5462"],
+    lidFront: ["#C23444", "#962534"],
+    lidSide: ["#861F2C", "#651722"],
+  },
+  burgundy: {
+    front: ["#93243A", "#781B2E", "#55111F"],
+    side: ["#561424", "#3A0B16"],
+    lidTop: ["#8E2338", "#AA3A4D"],
+    lidFront: ["#8A2236", "#681829"],
+    lidSide: ["#5C1424", "#430E1A"],
+  },
+} as const;
+
 /** Tia sáng hẹp, ấm (P8: hẹp từ ±26° xuống ±18° để bầu trời không ngả xám). */
 const RAYS = [-18, -9, 0, 9, 18];
 
-export const GiftBox = forwardRef<SVGSVGElement, { anchors: GiftBoxRefs; idle: boolean; className?: string }>(
-  function GiftBox({ anchors, idle, className }, ref) {
+export const GiftBox = forwardRef<
+  SVGSVGElement,
+  { anchors: GiftBoxRefs; idle: boolean; className?: string; tone?: keyof typeof PAPER }
+>(function GiftBox({ anchors, idle, className, tone = "red" }, ref) {
+    const P = PAPER[tone];
     return (
       <svg ref={ref} viewBox="0 0 400 400" className={className} style={{ overflow: "visible" }} aria-hidden>
         <defs>
           {/* Giấy gói đỏ */}
           <linearGradient id="gb-front" x1="0" y1="0" x2="0.35" y2="1">
-            <stop offset="0" stopColor="#C93A4A" />
-            <stop offset="0.55" stopColor="#A82A39" />
-            <stop offset="1" stopColor="#801E2B" />
+            <stop offset="0" stopColor={P.front[0]} />
+            <stop offset="0.55" stopColor={P.front[1]} />
+            <stop offset="1" stopColor={P.front[2]} />
           </linearGradient>
           <linearGradient id="gb-side" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#7E1C28" />
-            <stop offset="1" stopColor="#56121C" />
+            <stop offset="0" stopColor={P.side[0]} />
+            <stop offset="1" stopColor={P.side[1]} />
           </linearGradient>
           <linearGradient id="gb-lid-top" x1="0" y1="1" x2="0.6" y2="0">
-            <stop offset="0" stopColor="#C73848" />
-            <stop offset="1" stopColor="#DE5462" />
+            <stop offset="0" stopColor={P.lidTop[0]} />
+            <stop offset="1" stopColor={P.lidTop[1]} />
           </linearGradient>
           <linearGradient id="gb-lid-front" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#C23444" />
-            <stop offset="1" stopColor="#962534" />
+            <stop offset="0" stopColor={P.lidFront[0]} />
+            <stop offset="1" stopColor={P.lidFront[1]} />
           </linearGradient>
           <linearGradient id="gb-lid-side" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#861F2C" />
-            <stop offset="1" stopColor="#651722" />
+            <stop offset="0" stopColor={P.lidSide[0]} />
+            <stop offset="1" stopColor={P.lidSide[1]} />
           </linearGradient>
           {/* Ruy băng satin vàng (đổ bóng hình trụ) */}
           <linearGradient id="gb-rib-v" x1="0" y1="0" x2="1" y2="0">
@@ -277,5 +298,4 @@ export const GiftBox = forwardRef<SVGSVGElement, { anchors: GiftBoxRefs; idle: b
         <circle ref={anchors.reveal} cx="200" cy="40" r="1" fill="none" />
       </svg>
     );
-  },
-);
+});

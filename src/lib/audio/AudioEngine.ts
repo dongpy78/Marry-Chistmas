@@ -38,6 +38,10 @@ export type ChimeKind =
   | "paper"
   | "letterDone"
   | "breath"
+  /** Đếm ngược (Scene 00): chạm hộp bị khóa, tích tắc 10 giây cuối, ổ khóa mở. */
+  | "lockedTap"
+  | "countTick"
+  | "unlock"
   | "shootingStar"
   | "globe";
 
@@ -306,6 +310,19 @@ export const audio = {
       case "globe":
         playTine(g.ctx, out, t0, E6, 0.5);
         playTine(g.ctx, out, t0 + 0.12, B5, 0.45);
+        break;
+      case "lockedTap":
+        // "cạch" khẽ của ổ khóa + một nốt nhỏ
+        playPop(g.ctx, out, now, 0.35);
+        playTine(g.ctx, out, t0 + 0.05, B5, 0.3);
+        break;
+      case "countTick":
+        // tích tắc rất nhẹ, không lượng tử hóa để khớp đúng giây
+        playTine(g.ctx, out, now, D6, 0.22);
+        break;
+      case "unlock":
+        playPop(g.ctx, out, now, 0.5);
+        [G5, B5, D6, G6].forEach((m, i) => playBell(g.ctx, out, now + 0.1 + i * 0.11, m, 0.6));
         break;
     }
   },

@@ -4,8 +4,8 @@ Tài liệu này là "luật chơi" cho mọi phiên làm việc trên dự án.
 
 ## 1. Dự án là gì
 
-Một website Giáng sinh tương tác, một trang, gồm 7 phân cảnh, làm quà tặng cho một người cụ thể.
-Không thương mại, không backend, không thu thập dữ liệu. Chi tiết: `docs/PROJECT_BRIEF.md`.
+Một website Giáng sinh tương tác, một trang, gồm 7 phân cảnh (và màn đếm ngược Scene 00 đứng trước, khóa tới 25/12/2026 00:00 giờ Việt Nam), làm quà tặng cho một người cụ thể.
+Không thương mại, không thu thập dữ liệu. Backend duy nhất là `GET /api/time` (trả giờ máy chủ cho màn đếm ngược, không nhận dữ liệu). Chi tiết: `docs/PROJECT_BRIEF.md`.
 
 Bộ tài liệu:
 
@@ -21,11 +21,12 @@ Bộ tài liệu:
 | `docs/PROGRESS.md` | Nhật ký tiến độ, quyết định kỹ thuật, lỗi đã sửa, kết quả kiểm thử |
 | `docs/CREATIVE_REVIEW.md` | Đánh giá sáng tạo bản P7 (điểm, bằng chứng, đề xuất C/H/M/L) |
 | `docs/VISUAL_POLISH_REPORT.md` | P8: đã sửa gì, ảnh trước/sau, số đo, điểm mới |
+| `docs/COUNTDOWN.md` | Scene 00: màn đếm ngược trước 7 cảnh, giờ máy chủ, cách kiểm thử, kết quả |
 
 ## 2. Trạng thái hiện tại
 
 - Giai đoạn 1 (tài liệu): XONG. Thiết kế **v2 đã được chủ dự án duyệt** (21/12/2026).
-- P0–P8 xong, chủ dự án đã hài lòng. P10: đã kiểm tra production cuối cùng và viết `README.md` (hướng dẫn tự push GitHub và tự deploy Vercel). **Chủ dự án tự push và tự deploy.** P9 (QA iPhone thật) chưa làm. Bản P7 khôi phục được bằng `git checkout p7-checkpoint`.
+- P0–P8 xong, chủ dự án đã hài lòng. P10: đã kiểm tra production cuối cùng và viết `README.md` (hướng dẫn tự push GitHub và tự deploy Vercel). **Chủ dự án tự push và tự deploy.** P11: thêm Scene 00 Countdown (`docs/COUNTDOWN.md`), chủ dự án đã duyệt 23/12/2026. P9 (QA iPhone thật) chưa làm. Bản P7 khôi phục được bằng `git checkout p7-checkpoint`.
 - **Không bao giờ tự deploy công khai** (Vercel hay nơi nào khác). Chỉ chạy local, trừ khi được yêu cầu rõ ràng.
 
 ### Quyết định đã chốt
@@ -57,6 +58,7 @@ Bộ tài liệu:
 - **World Camera** (`src/lib/camera/`): store dùng `MotionValue` (`x, y, scale, focus`) nằm ngoài React state. Lớp nền và tuyết đọc camera để tạo parallax.
 - Các lớp dùng chung, **không bao giờ unmount**: `SkyBackdrop`, `SnowCanvas` (xa, gần), `Ember` (Đốm Sáng), `FxCanvas`, `Atmosphere`, `Letterbox`, HUD.
   Mỗi phân cảnh chỉ "ra lệnh" cho các lớp này (đổi mật độ tuyết, đặt key light, khai báo mỏ neo cho Đốm Sáng bằng `useEmberAnchor`, gọi hiệu ứng FX). Ngoại lệ duy nhất có canvas riêng là tuyết bên trong quả cầu tuyết (S06, S07).
+- **Scene 00 (đếm ngược)** là một cổng đứng trước `SceneStage`, không thuộc state machine 7 cảnh: `useUnlockGate()` trong `src/lib/countdown/clock.ts` (pending → locked → open, một chiều). Mốc mở quà là `countdown.unlockAt` trong config. Tham số `?countdown=` chỉ chạy ở dev.
 - Toàn bộ nội dung cá nhân nằm trong **`src/config/gift.config.ts`**. Đây là nguồn duy nhất.
 
 Chi tiết: `docs/IMPLEMENTATION_PLAN.md`.

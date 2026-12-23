@@ -60,7 +60,8 @@ export function SceneStage() {
     setAtmosphere(spec.atmosphere, { duration: Math.max(d, 1.5), instant });
     if (state.scene !== "beginning") setAtmosphere({ letterbox: 0 }, { duration: 0.9, instant });
     // Xem lại (run > 0): nhạc không tắt hẳn mà lặng xuống còn giai điệu, để hành trình mới vẫn liền mạch.
-    if (state.scene === "beginning" && state.run > 0) audio.setScene(0, 0.3, 2.5);
+    // Hoặc người xem đã bật nhạc từ màn hình đếm ngược (Scene 00): giữ giai điệu khi vào S01.
+    if (state.scene === "beginning" && (state.run > 0 || audio.on)) audio.setScene(0, 0.3, 2.5);
     else audio.setScene(spec.musicLayer, spec.musicGain, instant ? 0.6 : 2.5);
 
     // Prefetch cảnh kế tiếp
